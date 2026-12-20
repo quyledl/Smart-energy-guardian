@@ -15,6 +15,7 @@
 #include "telemetry_json.h"
 #include "rpc_handler.h"
 #include "buzzer_control.h"
+#include "local_web.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -182,7 +183,28 @@ static void wifi_station_init(void)
 
     // 4. Cau hinh trong RAM, chon Station va bat Wi-Fi.
     ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
-    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+
+    ESP_ERROR_CHECK(
+        esp_netif_create_default_wifi_ap() != NULL
+            ? ESP_OK : ESP_FAIL
+    );
+
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
+
+    wifi_config_t ap_config = {
+        .ap = {
+            .ssid = "SmartEnergyGuardian",
+            .password = "SEGdemo2026",
+            .channel = ESPNOW_WIFI_CHANNEL,
+            .max_connection = 2,
+            .authmode = WIFI_AUTH_WPA2_PSK
+        }
+    };
+
+    ESP_ERROR_CHECK(
+        esp_wifi_set_config(WIFI_IF_AP, &ap_config)
+    );
+
     ESP_ERROR_CHECK(esp_wifi_start());
 
     // 5. Tat tiet kiem dien khi thu nghiem va chon kenh.
@@ -728,6 +750,15 @@ void app_main(void)
     ESP_ERROR_CHECK(ai_state_init() ? ESP_OK : ESP_ERR_NO_MEM);
     printf("[AI_STATE] READY\n");
     energy_ai_reset();
+
+    esp_err_t web_err = local_web_start();
+
+    if (web_err != ESP_OK)
+    {
+        ESP_LOGE("LOCAL_WEB",
+             "Start failed: %s",
+             esp_err_to_name(web_err));
+    }
 
     printf("[AI_INIT] model=%s | context_bytes=%u | demo_mode=%d\n",
            energy_ai_model_version(),
