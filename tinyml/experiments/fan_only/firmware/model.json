@@ -1,0 +1,26 @@
+{
+  "version": "fan-high-power-v1",
+  "reference_upper_w": 41.212501525878906,
+  "score_threshold_w": 0.7374992370605469,
+  "effective_mean_limit_w": 41.95000076293945,
+  "quantile": 0.99,
+  "validation_windows": 572,
+  "source_sha256": {
+    "fan_off_01.csv": "5cda4c3e063fdc1aae7cdf678e3fb929272b2e467caeefc70098392f734a3e3c",
+    "fan_speed1_01.csv": "800f747edbb5a905f041812051482f75b1967cf6dbaad93318150a3140bd84b1",
+    "fan_speed2_01.csv": "b75e7c4550e85631effd09dd1334fca1cc57cc5b6d0d327daf5705b5a5477273",
+    "fan_speed3_01.csv": "aa9880d1bbc65e6b949a3b51e7c1957c33d365b1b1326e8ef6bf86095d8e4118"
+  },
+  "reference_sessions": [
+    "20261123T154244229569Z",
+    "20261123T155127021874Z",
+    "20261123T160135230104Z",
+    "20261123T160720920773Z"
+  ],
+  "validation_sessions": [
+    "20261123T161701868707Z",
+    "20261123T162236184544Z",
+    "20261123T163628254947Z",
+    "20261123T164153572683Z"
+  ]
+}

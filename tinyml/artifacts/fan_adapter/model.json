@@ -1,0 +1,152 @@
+{
+  "version": "fan-adapter-v2",
+  "feature": "mean_power_w",
+  "window_samples": 8,
+  "stride_samples": 1,
+  "period_ms": 2000,
+  "reference_bands_w": {
+    "no_load": [
+      0.0,
+      0.05000000074505806
+    ],
+    "adapter": [
+      5.625,
+      22.537500381469727
+    ],
+    "fan": [
+      31.737499237060547,
+      41.212501525878906
+    ]
+  },
+  "no_load_max_w": 2.8375000953674316,
+  "adapter_max_w": 24.837499618530273,
+  "fan_min_w": 29.4375,
+  "high_power_limit_w": 41.95000076293945,
+  "enter_windows": 2,
+  "clear_windows": 2,
+  "comparison": "mean_power_w > high_power_limit_w",
+  "transition_low_w": 2.0,
+  "transition_high_w": 5.0,
+  "min_transitions": 4,
+  "transition_rule": "N below low, A above high, skip other samples within window",
+  "transition_label": "unnormal",
+  "transition_alarm_enter_windows": 1,
+  "sessions": [
+    {
+      "session_id": "20261123T154244229569Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "no_load",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T155127021874Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "fan",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T160135230104Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "fan",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T160720920773Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "fan",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T161701868707Z",
+      "channel_id": "1",
+      "split": "validation",
+      "expected_class": "no_load",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T162236184544Z",
+      "channel_id": "1",
+      "split": "validation",
+      "expected_class": "fan",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T163628254947Z",
+      "channel_id": "1",
+      "split": "validation",
+      "expected_class": "fan",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T164153572683Z",
+      "channel_id": "1",
+      "split": "validation",
+      "expected_class": "fan",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T171730518475Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "adapter",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T172845677362Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "no_load",
+      "source_label": "normal"
+    },
+    {
+      "session_id": "20261123T174004194781Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "adapter",
+      "source_label": "unlabeled"
+    },
+    {
+      "session_id": "20261123T180332771282Z",
+      "channel_id": "1",
+      "split": "validation",
+      "expected_class": "adapter",
+      "source_label": "unlabeled"
+    },
+    {
+      "session_id": "20261124T084047474315Z",
+      "channel_id": "1",
+      "split": "validation",
+      "expected_class": "adapter",
+      "source_label": "unlabeled"
+    },
+    {
+      "session_id": "20261124T085926648202Z",
+      "channel_id": "1",
+      "split": "reference",
+      "expected_class": "adapter",
+      "source_label": "unlabeled"
+    },
+    {
+      "session_id": "20261128T113853201798Z",
+      "channel_id": "1",
+      "split": "unreviewed_replay",
+      "expected_class": "",
+      "source_label": "unlabeled"
+    }
+  ],
+  "source_sha256": {
+    "data/raw/fan/fan_off_01.csv": "5cda4c3e063fdc1aae7cdf678e3fb929272b2e467caeefc70098392f734a3e3c",
+    "data/raw/fan/fan_speed1_01.csv": "800f747edbb5a905f041812051482f75b1967cf6dbaad93318150a3140bd84b1",
+    "data/raw/fan/fan_speed2_01.csv": "b75e7c4550e85631effd09dd1334fca1cc57cc5b6d0d327daf5705b5a5477273",
+    "data/raw/fan/fan_speed3_01.csv": "aa9880d1bbc65e6b949a3b51e7c1957c33d365b1b1326e8ef6bf86095d8e4118",
+    "data/raw/adapter/adapter_no_load_01.csv": "a306827d9c3916bce68dabfc1f279a5c730be9d11f9368b611b5c50d3aeb1d01",
+    "data/raw/adapter/phone_idle_01.csv": "0e79af18529dde199afdc81c6f1a1cb0d8001042096691e40a8bc1a2954973ad",
+    "data/raw/adapter/phone_active_01.csv": "c3f54e3db21a6cb5d24836c65bc1da6212d6b9a90aa8077b2e57c745f19b03cf",
+    "data/raw/adapter/powerbank_charge_01.csv": "49c828f73e8894c0f3ef22048252f1b92ec9738163322d0807fe85c99531bde8",
+    "data/raw/interruption/charging_interruption_01.csv": "1efbc116683da4f56c3c36e1432d2f4a0db4f351a315963e7123fc7288bd6f27"
+  }
+}

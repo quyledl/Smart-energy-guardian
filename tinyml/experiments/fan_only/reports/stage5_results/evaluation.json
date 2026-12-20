@@ -1,0 +1,117 @@
+{
+  "split": "calibration_validation",
+  "model_sha256": "d1bbc6ea63238d0ec28c0f2521d779bce18d38864ffc29938a21a4ce424929e8",
+  "thresholds": {
+    "baseline": 0.7374992370605469,
+    "one_class": 78.77250671386719
+  },
+  "consecutive_high_to_enter": 2,
+  "consecutive_low_to_clear": 2,
+  "sessions": 4,
+  "source_label_counts": {
+    "normal": 600
+  },
+  "summary": [
+    {
+      "method": "baseline",
+      "scenario": "ALL",
+      "n_windows": 572,
+      "flagged": 4,
+      "flagged_fraction": 0.006993006993006993,
+      "ready_seconds": 1135.987,
+      "alert_starts": 1,
+      "alert_starts_per_hour": 3.16905035004802
+    },
+    {
+      "method": "baseline",
+      "scenario": "FAN_OFF",
+      "n_windows": 143,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "ready_seconds": 283.999,
+      "alert_starts": 0,
+      "alert_starts_per_hour": 0.0
+    },
+    {
+      "method": "baseline",
+      "scenario": "FAN_SPEED_1",
+      "n_windows": 143,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "ready_seconds": 284.0,
+      "alert_starts": 0,
+      "alert_starts_per_hour": 0.0
+    },
+    {
+      "method": "baseline",
+      "scenario": "FAN_SPEED_2",
+      "n_windows": 143,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "ready_seconds": 283.989,
+      "alert_starts": 0,
+      "alert_starts_per_hour": 0.0
+    },
+    {
+      "method": "baseline",
+      "scenario": "FAN_SPEED_3",
+      "n_windows": 143,
+      "flagged": 4,
+      "flagged_fraction": 0.027972027972027972,
+      "ready_seconds": 283.999,
+      "alert_starts": 1,
+      "alert_starts_per_hour": 12.676100972186521
+    },
+    {
+      "method": "one_class",
+      "scenario": "ALL",
+      "n_windows": 572,
+      "flagged": 5,
+      "flagged_fraction": 0.008741258741258742,
+      "ready_seconds": 1135.987,
+      "alert_starts": 1,
+      "alert_starts_per_hour": 3.16905035004802
+    },
+    {
+      "method": "one_class",
+      "scenario": "FAN_OFF",
+      "n_windows": 143,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "ready_seconds": 283.999,
+      "alert_starts": 0,
+      "alert_starts_per_hour": 0.0
+    },
+    {
+      "method": "one_class",
+      "scenario": "FAN_SPEED_1",
+      "n_windows": 143,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "ready_seconds": 284.0,
+      "alert_starts": 0,
+      "alert_starts_per_hour": 0.0
+    },
+    {
+      "method": "one_class",
+      "scenario": "FAN_SPEED_2",
+      "n_windows": 143,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "ready_seconds": 283.989,
+      "alert_starts": 0,
+      "alert_starts_per_hour": 0.0
+    },
+    {
+      "method": "one_class",
+      "scenario": "FAN_SPEED_3",
+      "n_windows": 143,
+      "flagged": 5,
+      "flagged_fraction": 0.03496503496503497,
+      "ready_seconds": 283.999,
+      "alert_starts": 1,
+      "alert_starts_per_hour": 12.676100972186521
+    }
+  ],
+  "reviewed_truth": null
+}

@@ -1,0 +1,28 @@
+name: Verify TinyML
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild V2 and check committed outputs
+        run: |
+          python -m pipeline.train_fan_adapter
+          python -m pipeline.export_fan_adapter_firmware
+          git diff --exit-code --stat -- artifacts/fan_adapter firmware/fan_adapter
+      - name: Build and replay the M1 package
+        run: |
+          python -m zipfile -e dist/firmware_handoff_fan_adapter_v2.zip build
+          cd build/tinyml_fan_adapter
+          g++ -std=c++11 -O2 -Wall -Wextra -Werror -pedantic -fno-fast-math -Iinclude src/anomaly_detector.cpp tests/replay.cpp -o replay
+          ./replay tests/golden_replay.csv

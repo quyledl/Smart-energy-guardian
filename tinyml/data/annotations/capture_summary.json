@@ -1,0 +1,17 @@
+{
+  "source_file": "charging_interruption_01.csv",
+  "samples": 150,
+  "valid_samples": 150,
+  "session_count": 1,
+  "first_sequence": 37,
+  "last_sequence": 186,
+  "sample_span_s": 297.997,
+  "power_min_w": 0.0,
+  "power_max_w": 21.3,
+  "power_mean_w": 9.535333333333334,
+  "power_stdev_w": 7.948898337975649,
+  "zero_power_samples": 40,
+  "candidate_zero_power_intervals": 5,
+  "ground_truth_confirmed": false,
+  "source_sha256": "1efbc116683da4f56c3c36e1432d2f4a0db4f351a315963e7123fc7288bd6f27"
+}

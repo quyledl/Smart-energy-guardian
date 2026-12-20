@@ -1,0 +1,10 @@
+split,expected,predicted,windows
+reference,adapter,adapter,707
+reference,fan,fan,429
+reference,no_load,no_load,408
+unreviewed_replay,,adapter,106
+unreviewed_replay,,no_load,37
+validation,adapter,adapter,158
+validation,fan,fan,425
+validation,fan,high_power,4
+validation,no_load,no_load,143

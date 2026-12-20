@@ -1,0 +1,106 @@
+{
+  "version": "pzem-fan-features-v1",
+  "window_samples": 8,
+  "stride_samples": 1,
+  "nominal_period_ms": 2000,
+  "min_dt_ms_inclusive": 1500,
+  "max_dt_ms_inclusive": 2500,
+  "sd_ddof": 0,
+  "feature_order": [
+    "mean_power_w",
+    "std_power_w"
+  ],
+  "feature_units": [
+    "W",
+    "W"
+  ],
+  "feature_timestamp": "last_sample",
+  "feature_formulas": [
+    "sum(P)/N",
+    "sqrt(sum((P-mean_power_w)^2)/N)"
+  ],
+  "normalization": "(x-center_w)*inv_scale_per_w",
+  "scale_floor_w": 0.1,
+  "inverse_scale_formula": "1/max(population_sd_of_reference_feature,scale_floor_w)",
+  "reset_policy": {
+    "new_session_or_channel": "use_separate_empty_buffer",
+    "invalid_or_nonfinite_or_negative": "clear_and_drop",
+    "timestamp_or_sequence_nonincreasing": "clear_and_drop",
+    "forward_sequence_gap_or_dt_outside_bounds": "clear_then_use_current_as_first",
+    "padding": "none"
+  },
+  "profile_order": [
+    "FAN_OFF",
+    "FAN_SPEED_1",
+    "FAN_SPEED_2",
+    "FAN_SPEED_3"
+  ],
+  "profiles": {
+    "FAN_OFF": {
+      "n_reference_windows": 143,
+      "center_w": [
+        0.002797202797202797,
+        0.007400702968012841
+      ],
+      "raw_scale_w": [
+        0.011490683024583906,
+        0.030401489677320502
+      ],
+      "inv_scale_per_w": [
+        10.0,
+        10.0
+      ]
+    },
+    "FAN_SPEED_1": {
+      "n_reference_windows": 143,
+      "center_w": [
+        32.09624125874126,
+        0.07577934537156325
+      ],
+      "raw_scale_w": [
+        0.13080101330239421,
+        0.027920646363918656
+      ],
+      "inv_scale_per_w": [
+        7.645200711772282,
+        10.0
+      ]
+    },
+    "FAN_SPEED_2": {
+      "n_reference_windows": 143,
+      "center_w": [
+        34.28479020979021,
+        0.06263628050126671
+      ],
+      "raw_scale_w": [
+        0.1239919128395321,
+        0.015053536208453126
+      ],
+      "inv_scale_per_w": [
+        8.065042123305092,
+        10.0
+      ]
+    },
+    "FAN_SPEED_3": {
+      "n_reference_windows": 143,
+      "center_w": [
+        41.06267482517483,
+        0.06713746418147368
+      ],
+      "raw_scale_w": [
+        0.07971740425436298,
+        0.021108686305574997
+      ],
+      "inv_scale_per_w": [
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "fit_sessions": [
+    "20261123T154244229569Z",
+    "20261123T155127021874Z",
+    "20261123T160135230104Z",
+    "20261123T160720920773Z"
+  ]
+}

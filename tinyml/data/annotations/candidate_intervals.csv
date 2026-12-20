@@ -1,0 +1,6 @@
+﻿candidate_id,session_id,channel_id,first_sequence,last_sequence,first_observed_offset_s,last_observed_offset_s,observed_sample_span_s,zero_power_samples,first_received_at_utc,last_received_at_utc,basis,annotation_status
+1,20261128T113853201798Z,1,48,55,22.000,35.998,13.998,8,2026-11-28T11:39:15.573+00:00,2026-11-28T11:39:29.566+00:00,power_w == 0.0,candidate_needs_operator_confirmation
+2,20261128T113853201798Z,1,66,72,57.998,69.998,12.000,7,2026-11-28T11:39:51.578+00:00,2026-11-28T11:40:03.578+00:00,power_w == 0.0,candidate_needs_operator_confirmation
+3,20261128T113853201798Z,1,108,115,141.999,155.997,13.998,8,2026-11-28T11:41:15.582+00:00,2026-11-28T11:41:29.590+00:00,power_w == 0.0,candidate_needs_operator_confirmation
+4,20261128T113853201798Z,1,136,143,198.000,211.998,13.998,8,2026-11-28T11:42:11.597+00:00,2026-11-28T11:42:25.583+00:00,power_w == 0.0,candidate_needs_operator_confirmation
+5,20261128T113853201798Z,1,169,177,263.997,279.997,16.000,9,2026-11-28T11:43:17.595+00:00,2026-11-28T11:43:33.594+00:00,power_w == 0.0,candidate_needs_operator_confirmation

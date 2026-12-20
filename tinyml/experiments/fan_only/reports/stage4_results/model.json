@@ -1,0 +1,144 @@
+{
+  "version": "pzem-fan-stage4-v1",
+  "status": "development_calibration",
+  "feature_version": "pzem-fan-features-v1",
+  "feature_order": [
+    "mean_power_w",
+    "std_power_w"
+  ],
+  "window_samples": 8,
+  "stride": 1,
+  "nominal_period_ms": 2000,
+  "min_dt_ms": 1500,
+  "max_dt_ms": 2500,
+  "sd_ddof": 0,
+  "scale_floor_w": 0.1,
+  "profile_order": [
+    "FAN_OFF",
+    "FAN_SPEED_1",
+    "FAN_SPEED_2",
+    "FAN_SPEED_3"
+  ],
+  "profiles": {
+    "FAN_OFF": {
+      "band_w": [
+        0.0,
+        0.05000000074505806
+      ],
+      "center": [
+        0.002797202905640006,
+        0.007400703150779009
+      ],
+      "inv_scale": [
+        10.0,
+        10.0
+      ]
+    },
+    "FAN_SPEED_1": {
+      "band_w": [
+        31.737499237060547,
+        32.3125
+      ],
+      "center": [
+        32.09624099731445,
+        0.07577934861183167
+      ],
+      "inv_scale": [
+        7.645200729370117,
+        10.0
+      ]
+    },
+    "FAN_SPEED_2": {
+      "band_w": [
+        34.04999923706055,
+        34.462501525878906
+      ],
+      "center": [
+        34.2847900390625,
+        0.06263627856969833
+      ],
+      "inv_scale": [
+        8.065042495727539,
+        10.0
+      ]
+    },
+    "FAN_SPEED_3": {
+      "band_w": [
+        40.875,
+        41.212501525878906
+      ],
+      "center": [
+        41.06267547607422,
+        0.0671374648809433
+      ],
+      "inv_scale": [
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "score_definitions": {
+    "baseline": "min_k max(L_k-mean,0,mean-U_k) [W]",
+    "one_class": "min_k sum_j ((x_j-center_kj)*inv_scale_kj)^2 [unitless]"
+  },
+  "thresholds": {
+    "baseline": 0.7374992370605469,
+    "one_class": 78.77250671386719
+  },
+  "comparison": "score > threshold",
+  "calibration": {
+    "split": "validation",
+    "quantile": 0.99,
+    "method": "nearest_rank",
+    "unit": "window"
+  },
+  "arithmetic": "binary32 parameters, features, intermediate scores and thresholds; no FMA",
+  "sessions": [
+    {
+      "session_id": "20261123T154244229569Z",
+      "channel_id": "1",
+      "split": "reference"
+    },
+    {
+      "session_id": "20261123T155127021874Z",
+      "channel_id": "1",
+      "split": "reference"
+    },
+    {
+      "session_id": "20261123T160135230104Z",
+      "channel_id": "1",
+      "split": "reference"
+    },
+    {
+      "session_id": "20261123T160720920773Z",
+      "channel_id": "1",
+      "split": "reference"
+    },
+    {
+      "session_id": "20261123T161701868707Z",
+      "channel_id": "1",
+      "split": "validation"
+    },
+    {
+      "session_id": "20261123T162236184544Z",
+      "channel_id": "1",
+      "split": "validation"
+    },
+    {
+      "session_id": "20261123T163628254947Z",
+      "channel_id": "1",
+      "split": "validation"
+    },
+    {
+      "session_id": "20261123T164153572683Z",
+      "channel_id": "1",
+      "split": "validation"
+    }
+  ],
+  "source_sha256": {
+    "fan_off_01.csv": "5cda4c3e063fdc1aae7cdf678e3fb929272b2e467caeefc70098392f734a3e3c",
+    "fan_speed1_01.csv": "800f747edbb5a905f041812051482f75b1967cf6dbaad93318150a3140bd84b1",
+    "fan_speed2_01.csv": "b75e7c4550e85631effd09dd1334fca1cc57cc5b6d0d327daf5705b5a5477273",
+    "fan_speed3_01.csv": "aa9880d1bbc65e6b949a3b51e7c1957c33d365b1b1326e8ef6bf86095d8e4118"
+  }
+}

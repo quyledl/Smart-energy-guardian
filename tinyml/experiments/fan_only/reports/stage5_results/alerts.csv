@@ -1,0 +1,3 @@
+method,session_id,channel_id,scenario_id,alert_seq,alert_ms,end_ms,end_reason
+baseline,20261123T164153572683Z,1,FAN_SPEED_3,22,44118,54119,cleared
+one_class,20261123T164153572683Z,1,FAN_SPEED_3,22,44118,54119,cleared
