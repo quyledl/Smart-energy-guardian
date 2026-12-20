@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Energy Guardian</title><style>body{margin:0;background:#f4f7fb}main{max-width:1280px;margin:24px auto}h1{font:700 26px system-ui;padding:0 16px;color:#182b38}.seg-root{height:auto!important;overflow:visible!important}.seg-rpc{height:auto!important;margin:0 16px 16px}.seg-root {font-family:system-ui,-apple-system,sans-serif;color:#182b38;padding:16px;box-sizing:border-box;height:100%;overflow:auto;background:#f2f6f5;font-size:14px}
+.seg-root *,.seg-rpc *{box-sizing:border-box}
+.seg-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.seg-status{font-weight:650;color:#536a74}
+.seg-nodes{display:flex;gap:8px;flex-wrap:wrap}
+.seg-pill{font-size:12px;border:1px solid #cbdad9;border-radius:20px;padding:5px 10px;background:#fff;font-weight:600}
+.seg-root [data-tone="ok"]{color:#08745b}
+.seg-root [data-tone="danger"]{color:#b42318}
+.seg-root [data-tone="warning"]{color:#9a5b08}
+.seg-root .seg-alarms,.seg-root .seg-metrics,.seg-root .seg-context,.seg-root .seg-advanced{display:grid;gap:12px;margin-bottom:12px}
+.seg-root .seg-alarms{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.seg-root .seg-metrics,.seg-root .seg-context,.seg-root .seg-advanced{grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr))}
+.seg-root .seg-card{background:#fff;border:1px solid #dce6e3;border-radius:12px;padding:15px;min-width:0;box-shadow:0 2px 6px #153d2c06}
+.seg-root .seg-label{font-size:13px;color:#4e6470;margin-bottom:8px;line-height:1.35}
+.seg-root .seg-value{display:block;font-size:21px;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.seg-root .seg-primary{background:#0c544b;border-color:#0c544b;color:#fff}
+.seg-root .seg-primary .seg-label{color:#d0ece6}
+.seg-root .seg-primary .seg-value{font-size:26px}
+.seg-root .seg-alert{border-left:4px solid #b3c3c0}
+.seg-root .seg-alert[data-tone="ok"]{background:#f3fcf7;border-left-color:#139b70}
+.seg-root .seg-alert[data-tone="danger"]{background:#fff4f2;border-left-color:#df4439}
+.seg-root .seg-alert[data-tone="warning"]{background:#fff9ed;border-left-color:#df9b24}
+.seg-root .seg-alert .seg-label{font-weight:600}
+.seg-root .seg-hint{font-size:12px;color:#526974;margin-top:7px}
+.seg-root .seg-hint:empty{display:none}
+.seg-root .seg-details{margin-top:4px}
+.seg-root summary{font-weight:600;color:#375965;cursor:pointer;padding:9px 2px}
+.seg-root .seg-advanced{margin-top:8px}
+.seg-rpc {font-family:system-ui,-apple-system,sans-serif;padding:16px;color:#182b38;background:#fff;border:1px solid #dce6e3;border-radius:12px;box-sizing:border-box;height:100%;overflow:auto}
+.seg-rpc h3{margin:0 0 10px;font-size:18px;font-weight:700}
+.seg-rpc button{margin:4px 8px 4px 0;padding:10px 14px;border:1px solid #cadad6;border-radius:8px;background:#f2f7f5;color:#173f38;font-size:14px;font-weight:600;cursor:pointer}
+.seg-rpc button:first-of-type{background:#0c544b;border-color:#0c544b;color:#fff}
+.seg-rpc button:disabled{opacity:.55;cursor:wait}
+.seg-rpc .seg-reply{margin:10px 0 0;font-size:13px;color:#536a74;overflow-wrap:anywhere}
+@media(max-width:500px){.seg-root{padding:10px}.seg-root .seg-metrics,.seg-root .seg-context,.seg-root .seg-advanced{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg-root .seg-card{padding:12px}.seg-root .seg-value{font-size:18px}.seg-root .seg-alarms{grid-template-columns:1fr;gap:8px}.seg-rpc{padding:12px}}
+</style></head>
+<body><main><h1>Smart Energy Guardian</h1><div class="seg-root"></div><div class="seg-rpc"></div></main><script>/* Shared by the local dashboard and the exported ThingsBoard latest widget. */
+function segBoolean(value) {
+    if (value === true || value === 'true') return true;
+    if (value === false || value === 'false') return false;
+    return undefined;
+}
+
+function segFresh(data, now) {
+    var stamp = Number(data.gateway_rx_ts_ms);
+    return Number.isFinite(stamp) && stamp > 0 && now - stamp >= -1000 &&
+        now - stamp <= 6000 && data.node_a_status === 'ONLINE';
+}
+
+function segDisplay(data, key, unit, now) {
+    var fresh = segFresh(data, now);
+    var value = data[key];
+    if (!fresh) {
+        if (key === 'node_a_status' || key === 'node_b_status') return 'STALE';
+        return 'UNKNOWN';
+    }
+    var valid = segBoolean(data.valid) === true;
+    var decision = valid && segBoolean(data.decision_valid) === true;
+    var classified = valid && segBoolean(data.classification_valid) === true;
+    var v2Result = decision && Number(data.schema_version) === 2 && data.model === 'fan-adapter-v2';
+    if (['power_w','voltage_v','current_a','energy_kwh','frequency_hz','power_factor','raw_P','input_P'].indexOf(key) >= 0 && !valid) value = 'UNKNOWN';
+    if (['mean_power_w','score_w','threshold_w','high_power_limit_w','alarm'].indexOf(key) >= 0 && !decision) value = 'UNKNOWN';
+    if (['load_class','transition_count'].indexOf(key) >= 0 && !(classified || v2Result)) value = 'UNKNOWN';
+    if (key === 'presence' && (data.node_b_status !== 'ONLINE' || segBoolean(data.presence_valid) !== true)) value = 'UNKNOWN';
+    if (key === 'lux' && (data.node_b_status !== 'ONLINE' || segBoolean(data.lux_valid) !== true)) value = 'UNKNOWN';
+    if (value === undefined || value === null || value === 'UNKNOWN') return 'UNKNOWN';
+    if (key === 'presence') {
+        var presence = segBoolean(value);
+        return presence === true ? 'Có người' : presence === false ? 'Không có người' : 'UNKNOWN';
+    }
+    if (key === 'buzzer_muted') {
+        var muted = segBoolean(value);
+        return muted === true ? 'Đã tắt tiếng' : muted === false ? 'Cho phép còi' : 'UNKNOWN';
+    }
+    if (key === 'buzzer_active') {
+        var active = segBoolean(value);
+        return active === true ? 'Đang phát còi' : active === false ? 'Không phát còi' : 'UNKNOWN';
+    }
+    if (key === 'transition_count' && v2Result) return String(value) + '/7';
+    if (unit) {
+        var numeric = Number(value);
+        if (!Number.isFinite(numeric) || typeof value === 'boolean' || value === '') return 'UNKNOWN';
+        return numeric.toLocaleString('vi-VN', {maximumFractionDigits: key === 'energy_kwh' ? 6 : 2}) + ' ' + unit;
+    }
+    return String(value);
+}
+
+/* Compact monitoring view. Full data subscriptions stay intact for validation. */
+function segCreateView(container, fields) {
+    container.innerHTML = '';
+    var refs = {};
+    function el(tag, cls, text, parent) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        if (parent) parent.appendChild(n);
+        return n;
+    }
+    function ref(parent, tag, cls, key, initial) {
+        return refs[key] = el(tag, cls, initial || 'Chưa xác định', parent);
+    }
+    function card(parent, key, label, cls) {
+        var n = el('article', 'seg-card ' + (cls || ''), '', parent);
+        el('div', 'seg-label', label, n);
+        ref(n, 'strong', 'seg-value', key);
+        return n;
+    }
+    var header = el('div', 'seg-header', '', container);
+    ref(header, 'div', 'seg-status', 'status');
+    var nodes = el('div', 'seg-nodes', '', header);
+    ref(nodes, 'span', 'seg-pill', 'nodeA');
+    ref(nodes, 'span', 'seg-pill', 'nodeB');
+    var alarms = el('section', 'seg-alarms', '', container);
+    card(alarms, 'abnormal', 'Tiêu thụ điện bất thường', 'seg-alert');
+    var waste = card(alarms, 'waste', 'Quạt chạy khi vắng người', 'seg-alert');
+    ref(waste, 'div', 'seg-hint', 'absence', ' ');
+    var metrics = el('section', 'seg-metrics', '', container);
+    card(metrics, 'power', 'Công suất thực', 'seg-primary');
+    card(metrics, 'energy', 'Điện năng tích lũy');
+    card(metrics, 'voltage', 'Điện áp');
+    card(metrics, 'current', 'Dòng điện');
+    var context = el('section', 'seg-context', '', container);
+    card(context, 'load', 'Thiết bị / kết quả AI');
+    card(context, 'presence', 'Hiện diện');
+    card(context, 'lux', 'Ánh sáng');
+    var buzzer = card(context, 'buzzer', 'Còi cảnh báo');
+    ref(buzzer, 'div', 'seg-hint', 'mute', ' ');
+    var details = el('details', 'seg-details', '', container);
+    el('summary', '', 'Chi tiết đo và AI', details);
+    var advanced = el('section', 'seg-advanced', '', details);
+    card(advanced, 'mean', 'Công suất trung bình');
+    card(advanced, 'transitions', 'Chuyển trạng thái / 7');
+    card(advanced, 'frequency', 'Tần số');
+    card(advanced, 'pf', 'Hệ số công suất');
+
+    function set(key, val, tone) {
+        var n = refs[key];
+        n.textContent = val;
+        n.setAttribute('data-tone', tone || 'neutral');
+    }
+    function display(data, key, unit, now) {
+        var val = segDisplay(data, key, unit, now);
+        return val === 'UNKNOWN' ? 'Chưa xác định' : val;
+    }
+    function alert(data, key, field, now) {
+        var val = segDisplay(data, field, '', now);
+        var tone = val === 'ACTIVE' ? (key === 'abnormal' ? 'danger' : 'warning') : val === 'CLEAR' ? 'ok' : 'neutral';
+        set(key, val === 'ACTIVE' ? 'Đang cảnh báo' : val === 'CLEAR' ? 'Chưa phát hiện' : 'Chưa xác định', tone);
+        refs[key].parentNode.setAttribute('data-tone', tone);
+    }
+    return function(data) {
+        data = data || {};
+        var now = Date.now(), fresh = segFresh(data, now);
+        var real = data.source === 'PZEM_REAL';
+        set('status', !fresh ? 'Dữ liệu gián đoạn' : real ?
+            (segBoolean(data.valid) === true ? 'Đang nhận dữ liệu thực' : 'Mẫu điện không hợp lệ') :
+            'Nguồn không phải dữ liệu đo thực', fresh && real && segBoolean(data.valid) === true ? 'ok' : 'warning');
+        set('nodeA', 'Node A · ' + (fresh ? 'Online' : 'Chưa xác định'), fresh ? 'ok' : 'neutral');
+        var b = fresh && data.node_b_status === 'ONLINE';
+        set('nodeB', 'Node B · ' + (b ? 'Online' : fresh && data.node_b_status === 'STALE' ? 'Mất kết nối' : 'Chưa xác định'), b ? 'ok' : 'neutral');
+        alert(data, 'abnormal', 'abnormal_consumption_state', now);
+        alert(data, 'waste', 'fan_waste_state', now);
+        var label = segDisplay(data, 'load_class', '', now);
+        var labels = {fan:'Quạt', FAN:'Quạt', adapter:'Adapter', ADAPTER:'Adapter', no_load:'Không tải', OFF:'Không tải',
+            high_power:'Công suất cao', unnormal:'Bất thường', unknown:'Không nhận diện được', unavailable:'Chưa đủ dữ liệu', UNKNOWN:'Chưa xác định'};
+        set('load', labels[label] || label, label === 'unnormal' || label === 'high_power' ? 'danger' : 'neutral');
+        if (fresh && data.ai_status === 'warming_up') set('load', 'AI đang thu mẫu');
+        var presence = display(data, 'presence', '', now);
+        set('presence', presence);
+        set('lux', display(data, 'lux', 'lux', now));
+        var absence = Number(data.fan_absence_seconds);
+        var tracking = fresh && real && b && (label === 'fan' || label === 'FAN') &&
+            segBoolean(data.classification_valid) === true && segBoolean(data.presence_valid) === true &&
+            segBoolean(data.presence) === false && typeof data.fan_absence_seconds !== 'boolean' &&
+            data.fan_absence_seconds !== null && data.fan_absence_seconds !== '' &&
+            Number.isFinite(absence) && absence >= 0;
+        set('absence', tracking ? 'Vắng ' + Math.floor(absence) + ' s · ngưỡng 30 s' : '');
+        [['power','power_w','W'],['energy','energy_kwh','kWh'],['voltage','voltage_v','V'],['current','current_a','A'],
+         ['mean','mean_power_w','W'],['frequency','frequency_hz','Hz'],['transitions','transition_count','']].forEach(function(f) {
+            set(f[0], display(data,f[1],f[2],now));
+        });
+        var pf = segDisplay(data,'power_factor','',now);
+        set('pf', pf !== 'UNKNOWN' && Number.isFinite(Number(pf)) ? Number(pf).toLocaleString('vi-VN',{maximumFractionDigits:2}) : 'Chưa xác định');
+        var active = fresh ? segBoolean(data.buzzer_active) : undefined;
+        var mute = fresh ? segBoolean(data.buzzer_muted) : undefined;
+        set('buzzer', active === true ? 'Đang phát còi' : active === false ? 'Không phát còi' : 'Chưa xác định', active === true ? 'danger' : 'neutral');
+        set('mute', mute === true ? 'Đã tắt tiếng' : mute === false ? 'Cho phép còi' : 'Trạng thái mute chưa xác định');
+    };
+}
+
+/* send(method, params) returns a Promise resolving to the bare device ACK. */
+function segMuteControl(container, send) {
+    container.innerHTML = '';
+    var heading = document.createElement('h3');
+    heading.textContent = 'Điều khiển còi';
+    container.appendChild(heading);
+    var reply = document.createElement('p');
+    reply.className = 'seg-reply';
+    reply.textContent = 'Nhấn Đọc trạng thái để xác nhận từ Node A.';
+    var busy = false;
+    var buttons = [];
+    [['Tắt tiếng còi', 'setStateMUTE', true], ['Cho phép còi', 'setStateMUTE', false],
+     ['Đọc trạng thái', 'getStateMUTE', null]].forEach(function(action) {
+        var button = document.createElement('button');
+        button.type = 'button'; button.textContent = action[0];
+        buttons.push(button); container.appendChild(button);
+        button.onclick = async function() {
+            if (busy) return;
+            busy = true; buttons.forEach(function(b) { b.disabled = true; });
+            reply.textContent = 'Đang chờ ACK từ Node A…';
+            try {
+                var result = await send(action[1], action[2]);
+                if (typeof result !== 'boolean') throw new Error(result && result.error || 'ACK không hợp lệ');
+                reply.textContent = 'ACK Node A: ' + (result ? 'đã tắt tiếng còi' : 'đã cho phép còi theo cảnh báo') +
+                    ' · ' + new Date().toLocaleTimeString('vi-VN');
+            } catch (error) {
+                reply.textContent = 'UNKNOWN · ' + (error.message || error.statusText || 'Không nhận được ACK') +
+                    '. Đọc lại trạng thái sau khi kết nối phục hồi.';
+            } finally {
+                busy = false; buttons.forEach(function(b) { b.disabled = false; });
+            }
+        };
+    });
+    container.appendChild(reply);
+}
+
+var segFields = [["load_class", "Thiết bị đang sử dụng", ""], ["mean_power_w", "Công suất trung bình", "W"], ["transition_count", "Số lần chuyển trạng thái", ""], ["high_power_limit_w", "Ngưỡng công suất theo model", "W"], ["alarm", "Cảnh báo AI (1 bất thường / 0 bình thường)", ""], ["ai_status", "Trạng thái AI", ""], ["presence", "Hiện diện", ""], ["lux", "Cường độ ánh sáng", "lux"], ["node_b_status", "Kết nối Node B", ""], ["fan_waste_state", "Cảnh báo quạt lãng phí", ""], ["abnormal_consumption_state", "Tiêu thụ bất thường", ""], ["fan_absence_seconds", "Vắng người liên tục (chờ 30 s)", "s"], ["power_w", "Công suất đo", "W"], ["voltage_v", "Điện áp", "V"], ["current_a", "Dòng điện", "A"], ["energy_kwh", "Điện năng", "kWh"], ["frequency_hz", "Tần số", "Hz"], ["power_factor", "Hệ số công suất", ""], ["score_w", "Score model", "W"], ["threshold_w", "Ngưỡng score", "W"], ["classification_valid", "Nhận diện loại tải hợp lệ", ""], ["classifier_model", "Model nhận diện loại tải", ""], ["decision_valid", "Kết luận bất thường hợp lệ", ""], ["model", "Model phát hiện bất thường", ""], ["source", "Nguồn dữ liệu", ""], ["buzzer_muted", "Còi đang tắt tiếng", ""], ["buzzer_active", "Trạng thái phát còi", ""], ["node_a_status", "Kết nối Node A", ""], ["node_b_radar_status", "Radar Node B báo cáo", ""], ["node_b_absence_ms", "Node B xác nhận vắng liên tục", "ms"], ["node_b_receive_age_ms", "Tuổi bản tin Node B", "ms"], ["node_b_sequence", "Sequence Node B", ""], ["node_b_boot_id", "Phiên khởi động Node B", ""], ["node_b_uptime_ms", "Uptime Node B", "ms"], ["gateway_rx_ts_ms", "Thời gian Gateway nhận (Unix)", "ms"], ["uptime_ms", "Uptime Node A", "ms"], ["sequence", "Sequence Node A", ""], ["channel_id", "Kênh đo", ""], ["valid", "Mẫu đo hợp lệ", ""], ["presence_valid", "Hiện diện hợp lệ", ""], ["lux_valid", "Ánh sáng hợp lệ", ""], ["raw_P", "Công suất PZEM gốc", "W"], ["input_P", "Công suất đưa vào model", "W"], ["model_scope", "Phạm vi model", ""], ["schema_version", "Phiên bản schema", ""]];
+var segLatest = {}, updateView = segCreateView(document.querySelector('.seg-root'), segFields);
+segMuteControl(document.querySelector('.seg-rpc'), async function(method, params) {
+    var response = await fetch('/api/rpc', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({method:method, params:params})});
+    var body = await response.json();
+    if (!response.ok) throw new Error(body.detail || 'HTTP ' + response.status);
+    return body.result;
+});
+async function refresh() {
+    try {
+        var response = await fetch('/api/energy', {cache:'no-store'});
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        segLatest = await response.json();
+    } catch (error) { segLatest = {}; }
+    updateView(segLatest);
+}
+refresh(); setInterval(refresh, 2000); setInterval(function() {updateView(segLatest);}, 1000);
+</script></body></html>

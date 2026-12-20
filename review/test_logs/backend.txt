@@ -1,0 +1,10 @@
+test_bad_or_missing_ack_times_out (test_app.BackendTests.test_bad_or_missing_ack_times_out) ... ok
+test_boolean_ack_is_required_and_false_is_successful_result (test_app.BackendTests.test_boolean_ack_is_required_and_false_is_successful_result) ... ok
+test_device_error_is_not_success (test_app.BackendTests.test_device_error_is_not_success) ... ok
+test_energy_uses_gateway_state_and_retained_is_ignored (test_app.BackendTests.test_energy_uses_gateway_state_and_retained_is_ignored) ... ok
+test_strict_boolean_params (test_app.BackendTests.test_strict_boolean_params) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

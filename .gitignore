@@ -1,0 +1,31 @@
+
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ESP-IDF
+build/
+managed_components/
+sdkconfig.old
+
+# PlatformIO
+.pio/
+
+# IDE
+.vscode/
+.idea/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+Thumbs.db
+.DS_Store

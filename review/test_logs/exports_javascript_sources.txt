@@ -1,0 +1,21 @@
+test_dashboard_covers_all_fields_and_two_way_mute (test_exports.ExportTests.test_dashboard_covers_all_fields_and_two_way_mute) ... ok
+test_exports_regenerate_without_differences (test_exports.ExportTests.test_exports_regenerate_without_differences) ... ok
+test_two_independent_alarm_types_and_no_power_threshold_rule (test_exports.ExportTests.test_two_independent_alarm_types_and_no_power_threshold_rule) ... ok
+test_all_nine_training_source_hashes_match_model_manifest (test_firmware_sources.FirmwareSourceTests.test_all_nine_training_source_hashes_match_model_manifest) ... ok
+test_both_boards_keep_identical_wire_protocol (test_firmware_sources.FirmwareSourceTests.test_both_boards_keep_identical_wire_protocol) ... ok
+test_model_implementation_and_constants_are_unchanged_from_supplied_archive (test_firmware_sources.FirmwareSourceTests.test_model_implementation_and_constants_are_unchanged_from_supplied_archive) ... ok
+test_clear_requires_definite_evidence_not_restart_grace (test_javascript.JavaScriptTests.test_clear_requires_definite_evidence_not_restart_grace) ... ok
+test_dashboard_never_turns_unknown_presence_into_absence (test_javascript.JavaScriptTests.test_dashboard_never_turns_unknown_presence_into_absence) ... ok
+test_error_object_is_not_accepted_as_mute_success (test_javascript.JavaScriptTests.test_error_object_is_not_accepted_as_mute_success) ... ok
+test_independent_alarm_activation (test_javascript.JavaScriptTests.test_independent_alarm_activation) ... ok
+test_mute_widget_waits_for_boolean_ack (test_javascript.JavaScriptTests.test_mute_widget_waits_for_boolean_ack) ... ok
+test_schema2_fan_and_presence_clear (test_javascript.JavaScriptTests.test_schema2_fan_and_presence_clear) ... ok
+test_schema2_high_power_and_switching_use_alarm_without_fan_inference (test_javascript.JavaScriptTests.test_schema2_high_power_and_switching_use_alarm_without_fan_inference) ... ok
+test_schema2_widget_preserves_abnormal_label_and_window_count (test_javascript.JavaScriptTests.test_schema2_widget_preserves_abnormal_label_and_window_count) ... ok
+test_unknown_stale_or_simulated_never_activate_or_clear (test_javascript.JavaScriptTests.test_unknown_stale_or_simulated_never_activate_or_clear) ... ok
+test_widget_scripts_and_local_html_compile (test_javascript.JavaScriptTests.test_widget_scripts_and_local_html_compile) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.254s
+
+OK

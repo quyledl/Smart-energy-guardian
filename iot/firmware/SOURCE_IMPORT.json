@@ -1,0 +1,233 @@
+{
+  "backup": "backups/before_schema2_20261218T082321Z",
+  "archives": [
+    {
+      "name": "smart-energy-guardian-idf-node-a.zip",
+      "sha256": "794a56db5abf7db1031000bba989ec36341bb261ceea182403a066542b741789",
+      "files": [
+        {
+          "path": "iot/firmware/node_a/CMakeLists.txt",
+          "imported_sha256": "7fbeab52f94765a6fd01a48eba244e706082efc6e3e4537c3081a0c6f6fc76e9"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/adapter/adapter_no_load_01.csv",
+          "imported_sha256": "a306827d9c3916bce68dabfc1f279a5c730be9d11f9368b611b5c50d3aeb1d01"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/adapter/charging_interruption_01.csv",
+          "imported_sha256": "1efbc116683da4f56c3c36e1432d2f4a0db4f351a315963e7123fc7288bd6f27"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/adapter/phone_active_01.csv",
+          "imported_sha256": "c3f54e3db21a6cb5d24836c65bc1da6212d6b9a90aa8077b2e57c745f19b03cf"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/adapter/phone_idle_01.csv",
+          "imported_sha256": "0e79af18529dde199afdc81c6f1a1cb0d8001042096691e40a8bc1a2954973ad"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/adapter/powerbank_charge_01.csv",
+          "imported_sha256": "49c828f73e8894c0f3ef22048252f1b92ec9738163322d0807fe85c99531bde8"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/fan_off_01.csv",
+          "imported_sha256": "5cda4c3e063fdc1aae7cdf678e3fb929272b2e467caeefc70098392f734a3e3c"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/fan_speed1_01.csv",
+          "imported_sha256": "800f747edbb5a905f041812051482f75b1967cf6dbaad93318150a3140bd84b1"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/fan_speed2_01.csv",
+          "imported_sha256": "b75e7c4550e85631effd09dd1334fca1cc57cc5b6d0d327daf5705b5a5477273"
+        },
+        {
+          "path": "iot/firmware/node_a/datasets/fan_speed3_01.csv",
+          "imported_sha256": "aa9880d1bbc65e6b949a3b51e7c1957c33d365b1b1326e8ef6bf86095d8e4118"
+        },
+        {
+          "path": "iot/firmware/node_a/dependencies.lock",
+          "imported_sha256": "0d6ed0b023e80d90f822f3257cda35355c6c54bf2fff8f5a5064361f863e1f63"
+        },
+        {
+          "path": "iot/firmware/node_a/main/buzzer_control.c",
+          "imported_sha256": "18731045906e2627e5f6afa0bd689b319fa36c97c65d9d3b88eb9374285d097d"
+        },
+        {
+          "path": "iot/firmware/node_a/main/buzzer_control.h",
+          "imported_sha256": "1876664361cadbb88b6e3cc6fd05b173d7405f66431a582ce9c40a09ce5104c6"
+        },
+        {
+          "path": "iot/firmware/node_a/main/CMakeLists.txt",
+          "imported_sha256": "d8cda04c9b2b8851c6e8488f676974193020a28049c140896d8590615b4e7ef6"
+        },
+        {
+          "path": "iot/firmware/node_a/main/energy_history.c",
+          "imported_sha256": "f8f3f9a9dc19a5ec4d1c3794bb305b40803d7c85d22b684b74bc70b3c255bcea"
+        },
+        {
+          "path": "iot/firmware/node_a/main/energy_history.h",
+          "imported_sha256": "916670195c29f97bb3d6d538c4ad42d1190c35db1b690df40e3883277bb69e1a"
+        },
+        {
+          "path": "iot/firmware/node_a/main/energy_types.h",
+          "imported_sha256": "aa3c29c3d8d1899d886772b7e22c37a51eb09ea71fbb07291a577314479f1de0"
+        },
+        {
+          "path": "iot/firmware/node_a/main/idf_component.yml",
+          "imported_sha256": "0692031534c46320c3f5e9df1565d8853b3ed63760d93ac7c3083ead5d3dd207"
+        },
+        {
+          "path": "iot/firmware/node_a/main/main.c",
+          "imported_sha256": "e84236347ee31117dc60cd73ce59f6fe33009717b38341ffa184696a7778245c"
+        },
+        {
+          "path": "iot/firmware/node_a/main/mock_sensor.c",
+          "imported_sha256": "dbeddfb460c767be8c822add0b71c1fcad403e22ba66883afccf8a4602cc7aee"
+        },
+        {
+          "path": "iot/firmware/node_a/main/mock_sensor.h",
+          "imported_sha256": "e605c0d83c23b8909905f9839974d89997724de0a13f2f3a8577360b9c3e6deb"
+        },
+        {
+          "path": "iot/firmware/node_a/main/node_b_receiver.c",
+          "imported_sha256": "5d48a5275d1a1ea7513215cdcb52b2ae5fc046d08773c7c31ec9320bda314f94"
+        },
+        {
+          "path": "iot/firmware/node_a/main/node_b_receiver.h",
+          "imported_sha256": "5d504a20cf91ce0c1513243d1e8002738511713194513c658013e6689ea6c783"
+        },
+        {
+          "path": "iot/firmware/node_a/main/pzem_sensor.c",
+          "imported_sha256": "f5c0151ea2c494f9171575de1d5216fa1b11da653ce95913d94b0e11ad4a4dfe"
+        },
+        {
+          "path": "iot/firmware/node_a/main/pzem_sensor.h",
+          "imported_sha256": "535e4e1fecc0db62f43f1854e06e4aca08a83869dd991ebf017536fb018b1df4"
+        },
+        {
+          "path": "iot/firmware/node_a/main/rpc_handler.c",
+          "imported_sha256": "4f61d40be3b957ca7a37e90b0f3ca34cb89f078b5028cbf311bd59f375480787"
+        },
+        {
+          "path": "iot/firmware/node_a/main/rpc_handler.h",
+          "imported_sha256": "d12834266f4d169f4c34c61d94adfa024a4eae2045a3b2afabe7802914644e04"
+        },
+        {
+          "path": "iot/firmware/node_a/main/seg_b_protocol.h",
+          "imported_sha256": "05a65ad1d4881fcc6b2caabc0ff55cd1217a9642031fa8e5aaa239e7d427cf66"
+        },
+        {
+          "path": "iot/firmware/node_a/main/telemetry_json.c",
+          "imported_sha256": "5c480f51f44792a2ed8fdfd515333b20c2bf7d534d1070a5e1463dd0c40132fb"
+        },
+        {
+          "path": "iot/firmware/node_a/main/telemetry_json.h",
+          "imported_sha256": "0b6e8df74eff515d0bc3c7ecdd79149a381f8e01d751f0c32126c9939217d305"
+        },
+        {
+          "path": "iot/firmware/node_a/main/test_buzzer_rpc.py",
+          "imported_sha256": "0a4796b292aaf4c8d19a2a85c4560665a0da5724b4b8db15751a7105d6977307"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/ai_bridge.cpp",
+          "imported_sha256": "8cb5c5770722fcc009a834715d036c9aac57cbf27040e3005b08461f2c11631d"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/ai_bridge.h",
+          "imported_sha256": "bf50f0f8f7ef1d7b16e3515ef875dd66b4e8a448ebae89996810f49b4f01c8b4"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/ai_state.c",
+          "imported_sha256": "78267a4dbd6d88d412d085c3c72b60f6bfd1344405baf5b14852b8f3dd383136"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/ai_state.h",
+          "imported_sha256": "9494ab6551dc90afd035d9fcf51d90be6ada406c8b3bab2024058dfac150b374"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/include/anomaly_detector.h",
+          "imported_sha256": "9959a53f9c25fac06013ef7f53e61c295931ee508e06e6da5e7e5f9239e80c4b"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/model.json",
+          "imported_sha256": "6a278b273bcb7b62710031b0e7722618e2a22f20833eb54bc561d343ee332e43"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/README.md",
+          "imported_sha256": "5620c308ddecc686b366747ccce8bbf8755e26e17c4018daf87b11e4683e6851"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/src/anomaly_detector.cpp",
+          "imported_sha256": "983625b2de2fbea25a681aea8b1c11eb1679c3943f4d37ee134d4f06371e611c"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/src/model_data.h",
+          "imported_sha256": "ea1a9d194f0b3bd36c19b8ec953815d3316b0fc66549ea23f9a91360a9ceb15f"
+        },
+        {
+          "path": "iot/firmware/node_a/main/tinyml/tests/golden_replay.csv",
+          "imported_sha256": "5abc3053dd0749261494225abd50b252ca4090cb1b4a1a3ac113c8b804fed117"
+        },
+        {
+          "path": "iot/firmware/node_a/sdkconfig",
+          "imported_sha256": "57170b27dcd4f8ef2ce3b89616f9c9c052836b1710be6a6ef199d9af2cae7a82"
+        }
+      ]
+    },
+    {
+      "name": "smart-energy-guardian-node-b.zip",
+      "sha256": "b30b2c15b7668fd8c0c6e2ee3795b3b6fc4d11f0f0fa308bf53322b722bcd800",
+      "files": [
+        {
+          "path": "iot/firmware/node_b/CMakeLists.txt",
+          "imported_sha256": "6e52c2b4e45856c668d42d399b7371a8d6173ba9560bea847d3abef999bea597"
+        },
+        {
+          "path": "iot/firmware/node_b/main/CMakeLists.txt",
+          "imported_sha256": "516b7d8d71b5590c5d4ad0be0849e1b288377d87e530836e53c13f7365f2dc2b"
+        },
+        {
+          "path": "iot/firmware/node_b/main/ld2410_parser.c",
+          "imported_sha256": "5d9c03c2db95e8f0d747ea0fd91128754df6b1072c659987d3b5c41d4b3816de"
+        },
+        {
+          "path": "iot/firmware/node_b/main/ld2410_parser.h",
+          "imported_sha256": "aa125a79cf32226bf8268d82846219f12785596e079af3ecb5116d459a9d58ff"
+        },
+        {
+          "path": "iot/firmware/node_b/main/main.c",
+          "imported_sha256": "db0c1ab0199b8b2d8c6c9700b92f3f16ca26bc7165b66db206a2d7294ce4ad84"
+        },
+        {
+          "path": "iot/firmware/node_b/main/node_b_sample.h",
+          "imported_sha256": "491755190383d37b19772cb9507b27e2f067aba1223fcb5f717fd39895a002b0"
+        },
+        {
+          "path": "iot/firmware/node_b/main/node_b_sender.c",
+          "imported_sha256": "98e3c4d17444800663f36b80ce1473e8e5acb51ea0f21b17d0aa9c7128fb288c"
+        },
+        {
+          "path": "iot/firmware/node_b/main/node_b_sender.h",
+          "imported_sha256": "5120095be720a3ba43257df73abefe3da54bd3b1ee6f6517048dd1ce6017cf53"
+        },
+        {
+          "path": "iot/firmware/node_b/main/seg_b_protocol.h",
+          "imported_sha256": "05a65ad1d4881fcc6b2caabc0ff55cd1217a9642031fa8e5aaa239e7d427cf66"
+        },
+        {
+          "path": "iot/firmware/node_b/README.md",
+          "imported_sha256": "2c60b1bfe1e13c05913b0a42369f7aac314c36b4fda08747d3382086ff652c96"
+        },
+        {
+          "path": "iot/firmware/node_b/sdkconfig",
+          "imported_sha256": "e2fa39981f8184a0ab6bb04cb1b9adf9031099736bafa528ab54071c82fa21d5"
+        },
+        {
+          "path": "iot/firmware/node_b/sdkconfig.defaults",
+          "imported_sha256": "1e5e316d844b5496800c7a2634eb7c3f531849d031fe6f992481d069e39ab829"
+        }
+      ]
+    }
+  ]
+}

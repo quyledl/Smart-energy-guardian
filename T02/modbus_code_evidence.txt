@@ -1,0 +1,72 @@
+﻿
+  iot\firmware\node_a\main\pzem_sensor.c:9:#include "freertos/FreeRTOS.h"
+  iot\firmware\node_a\main\pzem_sensor.c:10:#include "freertos/task.h"
+  iot\firmware\node_a\main\pzem_sensor.c:11:
+> iot\firmware\node_a\main\pzem_sensor.c:12:#define PZEM_UART UART_NUM_1
+> iot\firmware\node_a\main\pzem_sensor.c:13:#define PZEM_ADDRESS 0xF8
+  iot\firmware\node_a\main\pzem_sensor.c:14:#define PZEM_RESPONSE_LENGTH 25
+  iot\firmware\node_a\main\pzem_sensor.c:15:
+  iot\firmware\node_a\main\pzem_sensor.c:16:static bool uart_ready = false;
+  iot\firmware\node_a\main\pzem_sensor.c:17:
+  iot\firmware\node_a\main\pzem_sensor.c:18:// Tinh CRC-16 Modbus
+> iot\firmware\node_a\main\pzem_sensor.c:19:static uint16_t pzem_crc16(
+  iot\firmware\node_a\main\pzem_sensor.c:20:    const uint8_t *data,
+  iot\firmware\node_a\main\pzem_sensor.c:21:    size_t length)
+  iot\firmware\node_a\main\pzem_sensor.c:22:{
+> iot\firmware\node_a\main\pzem_sensor.c:23:    uint16_t crc = 0xFFFF;
+  iot\firmware\node_a\main\pzem_sensor.c:24:
+  iot\firmware\node_a\main\pzem_sensor.c:25:    for (size_t i = 0; i < length; i++)
+  iot\firmware\node_a\main\pzem_sensor.c:26:    {
+  iot\firmware\node_a\main\pzem_sensor.c:27:        crc ^= data[i];
+  iot\firmware\node_a\main\pzem_sensor.c:28:
+  iot\firmware\node_a\main\pzem_sensor.c:30:        {
+  iot\firmware\node_a\main\pzem_sensor.c:31:            if (crc & 1)
+  iot\firmware\node_a\main\pzem_sensor.c:32:            {
+> iot\firmware\node_a\main\pzem_sensor.c:33:                crc = (crc >> 1) ^ 0xA001;
+  iot\firmware\node_a\main\pzem_sensor.c:34:            }
+  iot\firmware\node_a\main\pzem_sensor.c:35:            else
+  iot\firmware\node_a\main\pzem_sensor.c:36:            {
+  iot\firmware\node_a\main\pzem_sensor.c:37:                crc >>= 1;
+  iot\firmware\node_a\main\pzem_sensor.c:38:            }
+  iot\firmware\node_a\main\pzem_sensor.c:74:
+  iot\firmware\node_a\main\pzem_sensor.c:75:    // Kiem tra dia chi, lenh va so byte
+  iot\firmware\node_a\main\pzem_sensor.c:76:    if (frame[0] == 0x00 ||
+> iot\firmware\node_a\main\pzem_sensor.c:77:        frame[0] > 0xF8 ||
+> iot\firmware\node_a\main\pzem_sensor.c:78:        frame[1] != 0x04 ||
+  iot\firmware\node_a\main\pzem_sensor.c:79:        frame[2] != 0x14)
+  iot\firmware\node_a\main\pzem_sensor.c:80:    {
+  iot\firmware\node_a\main\pzem_sensor.c:81:        return false;
+  iot\firmware\node_a\main\pzem_sensor.c:82:    }
+  iot\firmware\node_a\main\pzem_sensor.c:83:
+  iot\firmware\node_a\main\pzem_sensor.c:84:    // Kiem tra CRC
+> iot\firmware\node_a\main\pzem_sensor.c:85:    uint16_t crc = pzem_crc16(frame, 23);
+  iot\firmware\node_a\main\pzem_sensor.c:86:
+  iot\firmware\node_a\main\pzem_sensor.c:87:    if (frame[23] != (uint8_t)(crc & 0xFF) ||
+  iot\firmware\node_a\main\pzem_sensor.c:88:        frame[24] != (uint8_t)(crc >> 8))
+  iot\firmware\node_a\main\pzem_sensor.c:89:    {
+  iot\firmware\node_a\main\pzem_sensor.c:90:        return false;
+  iot\firmware\node_a\main\pzem_sensor.c:131:esp_err_t pzem_uart_init(int tx_gpio, int rx_gpio)
+  iot\firmware\node_a\main\pzem_sensor.c:132:{
+  iot\firmware\node_a\main\pzem_sensor.c:133:    uart_config_t config = {
+> iot\firmware\node_a\main\pzem_sensor.c:134:        .baud_rate = 9600,
+  iot\firmware\node_a\main\pzem_sensor.c:135:        .data_bits = UART_DATA_8_BITS,
+  iot\firmware\node_a\main\pzem_sensor.c:136:        .parity = UART_PARITY_DISABLE,
+  iot\firmware\node_a\main\pzem_sensor.c:137:        .stop_bits = UART_STOP_BITS_1,
+  iot\firmware\node_a\main\pzem_sensor.c:138:        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+  iot\firmware\node_a\main\pzem_sensor.c:139:    };
+  iot\firmware\node_a\main\pzem_sensor.c:185:
+  iot\firmware\node_a\main\pzem_sensor.c:186:    // Doc 10 thanh ghi tu dia chi 0x0000
+  iot\firmware\node_a\main\pzem_sensor.c:187:    uint8_t request[8] = {
+> iot\firmware\node_a\main\pzem_sensor.c:188:        PZEM_ADDRESS, 0x04,
+  iot\firmware\node_a\main\pzem_sensor.c:189:        0x00, 0x00, 0x00, 0x0A,
+  iot\firmware\node_a\main\pzem_sensor.c:190:        0x00, 0x00
+  iot\firmware\node_a\main\pzem_sensor.c:191:    };
+  iot\firmware\node_a\main\pzem_sensor.c:192:
+> iot\firmware\node_a\main\pzem_sensor.c:193:    uint16_t crc = pzem_crc16(request, 6);
+  iot\firmware\node_a\main\pzem_sensor.c:194:
+  iot\firmware\node_a\main\pzem_sensor.c:195:    request[6] = (uint8_t)(crc & 0xFF);
+  iot\firmware\node_a\main\pzem_sensor.c:196:    request[7] = (uint8_t)(crc >> 8);
+  iot\firmware\node_a\main\pzem_sensor.c:197:
+  iot\firmware\node_a\main\pzem_sensor.c:198:    printf("[PZEM TX] ");
+
+

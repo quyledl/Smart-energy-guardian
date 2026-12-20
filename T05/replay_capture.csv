@@ -1,0 +1,2 @@
+session_id,timestamp_ms,sequence,channel_id,voltage_v,current_a,power_w,energy_kwh,frequency_hz,power_factor,valid,scenario_id,load_state,label,received_at_utc
+REPLAY_20261220T033612290447Z,48174,24,1,225.3000030517578,0.9800000190734863,205.8000030517578,0.2240000069141388,50.0999984741211,0.9300000071525574,1,REPLAY_TEST,unspecified,unlabeled,2026-12-20T03:36:12.290693+00:00

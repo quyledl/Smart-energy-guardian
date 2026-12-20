@@ -1,0 +1,236 @@
+{
+  "reference_bands_w": {
+    "no_load": [
+      0.0,
+      0.05000000074505806
+    ],
+    "adapter": [
+      5.625,
+      22.537500381469727
+    ],
+    "fan": [
+      31.737499237060547,
+      41.212501525878906
+    ]
+  },
+  "rows": 2522,
+  "reference_windows": {
+    "no_load": 408,
+    "fan": 429,
+    "adapter": 707
+  },
+  "thresholds": {
+    "no_load_max_w": {
+      "reconstructed": 2.8375000953674316,
+      "original": 2.8375000953674316,
+      "absolute_difference": 0.0
+    },
+    "adapter_max_w": {
+      "reconstructed": 24.837499618530273,
+      "original": 24.837499618530273,
+      "absolute_difference": 0.0
+    },
+    "fan_min_w": {
+      "reconstructed": 29.4375,
+      "original": 29.4375,
+      "absolute_difference": 0.0
+    },
+    "high_power_limit_w": {
+      "reconstructed": 41.95000076293945,
+      "original": 41.95000076293945,
+      "absolute_difference": 0.0
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "20261123T154244229569Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "no_load",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "no_load": 143
+      }
+    },
+    {
+      "session_id": "20261123T161701868707Z",
+      "channel": "1",
+      "split": "validation",
+      "expected": "no_load",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "no_load": 143
+      }
+    },
+    {
+      "session_id": "20261123T155127021874Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "fan",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "fan": 143
+      }
+    },
+    {
+      "session_id": "20261123T162236184544Z",
+      "channel": "1",
+      "split": "validation",
+      "expected": "fan",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "fan": 143
+      }
+    },
+    {
+      "session_id": "20261123T160135230104Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "fan",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "fan": 143
+      }
+    },
+    {
+      "session_id": "20261123T163628254947Z",
+      "channel": "1",
+      "split": "validation",
+      "expected": "fan",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "fan": 143
+      }
+    },
+    {
+      "session_id": "20261123T160720920773Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "fan",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "fan": 143
+      }
+    },
+    {
+      "session_id": "20261123T164153572683Z",
+      "channel": "1",
+      "split": "validation",
+      "expected": "fan",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "fan": 139,
+        "high_power": 4
+      }
+    },
+    {
+      "session_id": "20261123T172845677362Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "no_load",
+      "rows": 272,
+      "windows": 265,
+      "predictions": {
+        "no_load": 265
+      }
+    },
+    {
+      "session_id": "20261123T171730518475Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "adapter",
+      "rows": 300,
+      "windows": 293,
+      "predictions": {
+        "adapter": 293
+      }
+    },
+    {
+      "session_id": "20261123T174004194781Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "adapter",
+      "rows": 290,
+      "windows": 283,
+      "predictions": {
+        "adapter": 283
+      }
+    },
+    {
+      "session_id": "20261123T180332771282Z",
+      "channel": "1",
+      "split": "validation",
+      "expected": "adapter",
+      "rows": 10,
+      "windows": 3,
+      "predictions": {
+        "adapter": 3
+      }
+    },
+    {
+      "session_id": "20261124T084047474315Z",
+      "channel": "1",
+      "split": "validation",
+      "expected": "adapter",
+      "rows": 162,
+      "windows": 155,
+      "predictions": {
+        "adapter": 155
+      }
+    },
+    {
+      "session_id": "20261124T085926648202Z",
+      "channel": "1",
+      "split": "reference",
+      "expected": "adapter",
+      "rows": 138,
+      "windows": 131,
+      "predictions": {
+        "adapter": 131
+      }
+    },
+    {
+      "session_id": "20261128T113853201798Z",
+      "channel": "1",
+      "split": "unreviewed_replay",
+      "expected": "",
+      "rows": 150,
+      "windows": 143,
+      "predictions": {
+        "adapter": 100,
+        "no_load": 36,
+        "unnormal": 7
+      }
+    }
+  ],
+  "validation": {
+    "windows": 730,
+    "correct": 726,
+    "confusion": {
+      "no_load": {
+        "no_load": 143
+      },
+      "fan": {
+        "fan": 425,
+        "high_power": 4
+      },
+      "adapter": {
+        "adapter": 158
+      }
+    },
+    "window_accuracy": 0.9945205479452055
+  },
+  "limitations": [
+    "Overlapping windows are correlated; not independent test observations.",
+    "Interruption session is unreviewed replay, not ground truth; no accuracy claim for anomaly detection.",
+    "High-power ceiling is inherited, not independently trained."
+  ]
+}

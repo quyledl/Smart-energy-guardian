@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Energy Guardian</title><style>body{margin:0;background:#f4f7fb}main{max-width:1280px;margin:24px auto}h1{font:700 28px system-ui;padding:0 12px}.seg-root {font-family:system-ui,sans-serif;color:#1d2939;padding:12px;height:100%;overflow:auto;box-sizing:border-box}
+.seg-root .seg-status {color:#526078;margin:4px 0 16px}
+.seg-root .seg-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.seg-root article {background:white;border:1px solid #d9e0e8;border-radius:10px;padding:16px;min-width:0}
+.seg-root .seg-label {color:#526078;font-size:14px;margin-bottom:10px}
+.seg-root strong {display:block;font-size:22px;overflow-wrap:anywhere}
+.seg-root small {display:block;color:#667085;margin-top:10px;overflow-wrap:anywhere}
+.seg-root .seg-active {color:#b42318}
+.seg-rpc {font-family:system-ui,sans-serif;padding:16px;color:#1d2939}
+.seg-rpc button {margin:6px;padding:12px 16px;border:1px solid #cad3e0;border-radius:8px;background:#eef4ff;color:#173b75;cursor:pointer}
+.seg-rpc button:disabled {opacity:.6;cursor:wait}
+.seg-rpc .seg-reply {margin-top:12px;overflow-wrap:anywhere}
+</style></head>
+<body><main><h1>Smart Energy Guardian</h1><div class="seg-rpc"></div><div class="seg-root"></div></main><script>/* Shared by the local dashboard and the exported ThingsBoard latest widget. */
+function segBoolean(value) {
+    if (value === true || value === 'true') return true;
+    if (value === false || value === 'false') return false;
+    return undefined;
+}
+
+function segFresh(data, now) {
+    var stamp = Number(data.gateway_rx_ts_ms);
+    return Number.isFinite(stamp) && stamp > 0 && now - stamp >= -1000 &&
+        now - stamp <= 6000 && data.node_a_status === 'ONLINE';
+}
+
+function segDisplay(data, key, unit, now) {
+    var fresh = segFresh(data, now);
+    var value = data[key];
+    if (!fresh) {
+        if (key === 'node_a_status' || key === 'node_b_status') return 'STALE';
+        return 'UNKNOWN';
+    }
+    var valid = segBoolean(data.valid) === true;
+    var decision = valid && segBoolean(data.decision_valid) === true;
+    var classified = valid && segBoolean(data.classification_valid) === true;
+    var v2Result = decision && Number(data.schema_version) === 2 && data.model === 'fan-adapter-v2';
+    if (['power_w','voltage_v','current_a','energy_kwh','frequency_hz','power_factor','raw_P','input_P'].indexOf(key) >= 0 && !valid) value = 'UNKNOWN';
+    if (['mean_power_w','score_w','threshold_w','high_power_limit_w','alarm'].indexOf(key) >= 0 && !decision) value = 'UNKNOWN';
+    if (['load_class','transition_count'].indexOf(key) >= 0 && !(classified || v2Result)) value = 'UNKNOWN';
+    if (key === 'presence' && (data.node_b_status !== 'ONLINE' || segBoolean(data.presence_valid) !== true)) value = 'UNKNOWN';
+    if (key === 'lux' && (data.node_b_status !== 'ONLINE' || segBoolean(data.lux_valid) !== true)) value = 'UNKNOWN';
+    if (value === undefined || value === null || value === 'UNKNOWN') return 'UNKNOWN';
+    if (key === 'presence') {
+        var presence = segBoolean(value);
+        return presence === true ? 'Có người' : presence === false ? 'Không có người' : 'UNKNOWN';
+    }
+    if (key === 'buzzer_muted') {
+        var muted = segBoolean(value);
+        return muted === true ? 'Đã tắt tiếng' : muted === false ? 'Cho phép còi' : 'UNKNOWN';
+    }
+    if (key === 'buzzer_active') {
+        var active = segBoolean(value);
+        return active === true ? 'Đang phát còi' : active === false ? 'Không phát còi' : 'UNKNOWN';
+    }
+    if (key === 'transition_count' && v2Result) return String(value) + '/7';
+    if (unit) {
+        var numeric = Number(value);
+        if (!Number.isFinite(numeric) || typeof value === 'boolean' || value === '') return 'UNKNOWN';
+        return numeric.toLocaleString('vi-VN', {maximumFractionDigits: key === 'energy_kwh' ? 6 : 2}) + ' ' + unit;
+    }
+    return String(value);
+}
+
+function segCreateView(container, fields) {
+    container.innerHTML = '';
+    var status = document.createElement('p');
+    status.className = 'seg-status';
+    container.appendChild(status);
+    var grid = document.createElement('div');
+    grid.className = 'seg-grid';
+    container.appendChild(grid);
+    var values = {};
+    fields.forEach(function(field) {
+        var card = document.createElement('article');
+        var label = document.createElement('div');
+        label.className = 'seg-label';
+        label.textContent = field[1];
+        var value = document.createElement('strong');
+        value.textContent = 'UNKNOWN';
+        var key = document.createElement('small');
+        key.textContent = field[0];
+        card.appendChild(label); card.appendChild(value); card.appendChild(key);
+        grid.appendChild(card); values[field[0]] = value;
+    });
+    return function(data) {
+        var now = Date.now();
+        var fresh = segFresh(data, now);
+        status.textContent = fresh ? 'Đang nhận dữ liệu • ' + (data.source || 'UNKNOWN') : 'Dữ liệu chưa có hoặc đã quá 6 giây • UNKNOWN';
+        fields.forEach(function(field) {
+            var text = segDisplay(data, field[0], field[2], now);
+            values[field[0]].textContent = text;
+            values[field[0]].className = text === 'ACTIVE' || text === '1' && field[0] === 'alarm' ? 'seg-active' : '';
+        });
+    };
+}
+
+/* send(method, params) returns a Promise resolving to the bare device ACK. */
+function segMuteControl(container, send) {
+    container.innerHTML = '';
+    var heading = document.createElement('h3');
+    heading.textContent = 'Mute Buzzer · Node A';
+    container.appendChild(heading);
+    var reply = document.createElement('p');
+    reply.className = 'seg-reply';
+    reply.textContent = 'Chưa xác nhận trạng thái. Nhấn Đọc trạng thái để lấy ACK từ Node A.';
+    var busy = false;
+    var buttons = [];
+    [['Tắt tiếng còi', 'setStateMUTE', true], ['Cho phép còi', 'setStateMUTE', false],
+     ['Đọc trạng thái', 'getStateMUTE', null]].forEach(function(action) {
+        var button = document.createElement('button');
+        button.type = 'button'; button.textContent = action[0];
+        buttons.push(button); container.appendChild(button);
+        button.onclick = async function() {
+            if (busy) return;
+            busy = true; buttons.forEach(function(b) { b.disabled = true; });
+            reply.textContent = 'Đang chờ ACK từ Node A…';
+            try {
+                var result = await send(action[1], action[2]);
+                if (typeof result !== 'boolean') throw new Error(result && result.error || 'ACK không hợp lệ');
+                reply.textContent = 'ACK Node A: ' + (result ? 'đã tắt tiếng còi' : 'đã cho phép còi theo cảnh báo') +
+                    ' · ' + new Date().toLocaleTimeString('vi-VN');
+            } catch (error) {
+                reply.textContent = 'UNKNOWN · ' + (error.message || error.statusText || 'Không nhận được ACK') +
+                    '. Đọc lại trạng thái sau khi kết nối phục hồi.';
+            } finally {
+                busy = false; buttons.forEach(function(b) { b.disabled = false; });
+            }
+        };
+    });
+    container.appendChild(reply);
+}
+
+var segFields = [["load_class", "Thiết bị đang sử dụng", ""], ["mean_power_w", "Công suất trung bình", "W"], ["transition_count", "Số lần chuyển trạng thái", ""], ["high_power_limit_w", "Ngưỡng công suất theo model", "W"], ["alarm", "Cảnh báo AI (1 bất thường / 0 bình thường)", ""], ["ai_status", "Trạng thái AI", ""], ["presence", "Hiện diện", ""], ["lux", "Cường độ ánh sáng", "lux"], ["node_b_status", "Kết nối Node B", ""], ["fan_waste_state", "Cảnh báo quạt lãng phí", ""], ["abnormal_consumption_state", "Tiêu thụ bất thường", ""], ["fan_absence_seconds", "Vắng người liên tục (chờ 30 s)", "s"], ["power_w", "Công suất đo", "W"], ["voltage_v", "Điện áp", "V"], ["current_a", "Dòng điện", "A"], ["energy_kwh", "Điện năng", "kWh"], ["frequency_hz", "Tần số", "Hz"], ["power_factor", "Hệ số công suất", ""], ["score_w", "Score model", "W"], ["threshold_w", "Ngưỡng score", "W"], ["classification_valid", "Nhận diện loại tải hợp lệ", ""], ["classifier_model", "Model nhận diện loại tải", ""], ["decision_valid", "Kết luận bất thường hợp lệ", ""], ["model", "Model phát hiện bất thường", ""], ["source", "Nguồn dữ liệu", ""], ["buzzer_muted", "Còi đang tắt tiếng", ""], ["buzzer_active", "Trạng thái phát còi", ""], ["node_a_status", "Kết nối Node A", ""], ["node_b_radar_status", "Radar Node B báo cáo", ""], ["node_b_absence_ms", "Node B xác nhận vắng liên tục", "ms"], ["node_b_receive_age_ms", "Tuổi bản tin Node B", "ms"], ["node_b_sequence", "Sequence Node B", ""], ["node_b_boot_id", "Phiên khởi động Node B", ""], ["node_b_uptime_ms", "Uptime Node B", "ms"], ["gateway_rx_ts_ms", "Thời gian Gateway nhận (Unix)", "ms"], ["uptime_ms", "Uptime Node A", "ms"], ["sequence", "Sequence Node A", ""], ["channel_id", "Kênh đo", ""], ["valid", "Mẫu đo hợp lệ", ""], ["presence_valid", "Hiện diện hợp lệ", ""], ["lux_valid", "Ánh sáng hợp lệ", ""], ["raw_P", "Công suất PZEM gốc", "W"], ["input_P", "Công suất đưa vào model", "W"], ["model_scope", "Phạm vi model", ""], ["schema_version", "Phiên bản schema", ""]];
+var segLatest = {}, updateView = segCreateView(document.querySelector('.seg-root'), segFields);
+segMuteControl(document.querySelector('.seg-rpc'), async function(method, params) {
+    var response = await fetch('/api/rpc', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({method:method, params:params})});
+    var body = await response.json();
+    if (!response.ok) throw new Error(body.detail || 'HTTP ' + response.status);
+    return body.result;
+});
+async function refresh() {
+    try {
+        var response = await fetch('/api/energy', {cache:'no-store'});
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        segLatest = await response.json();
+    } catch (error) { segLatest = {}; }
+    updateView(segLatest);
+}
+refresh(); setInterval(refresh, 2000); setInterval(function() {updateView(segLatest);}, 1000);
+</script></body></html>

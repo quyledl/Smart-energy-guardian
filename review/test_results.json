@@ -1,0 +1,89 @@
+{
+  "reviewed_at_utc": "2026-12-18T14:22:08.616880+00:00",
+  "unit_tests": 71,
+  "skipped": 0,
+  "all_passed": true,
+  "suites": [
+    {
+      "suite": "gateway",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "iot/gateway",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "return_code": 0,
+      "tests": 50,
+      "skipped": 0,
+      "log": "review/test_logs/gateway.txt"
+    },
+    {
+      "suite": "backend",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "iot/backend",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "return_code": 0,
+      "tests": 5,
+      "skipped": 0,
+      "log": "review/test_logs/backend.txt"
+    },
+    {
+      "suite": "exports_javascript_sources",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "test",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "return_code": 0,
+      "tests": 16,
+      "skipped": 0,
+      "log": "review/test_logs/exports_javascript_sources.txt"
+    },
+    {
+      "suite": "firmware_host",
+      "command": [
+        "python",
+        "-B",
+        "tools/check_firmware_host.py"
+      ],
+      "return_code": 0,
+      "tests": null,
+      "skipped": 0,
+      "log": "review/test_logs/firmware_host.txt"
+    }
+  ],
+  "python_ast_files": 24,
+  "json_files": 8,
+  "source_files": 110,
+  "source_changed_during_review": [],
+  "protocol_A_B_equal": true,
+  "dashboard_fields": 45,
+  "alarm_types": [
+    "ABNORMAL_CONSUMPTION",
+    "FAN_ENERGY_WASTE"
+  ],
+  "board_flashed": false,
+  "live_coreiot_tested": false
+}

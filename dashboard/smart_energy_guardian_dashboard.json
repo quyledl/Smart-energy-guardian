@@ -1,0 +1,675 @@
+{
+  "title": "Smart Energy Guardian",
+  "image": null,
+  "configuration": {
+    "description": "One Node A device; Node B is relayed by ESP-NOW. UNKNOWN is explicit.",
+    "widgets": {
+      "aaec5238-d18f-5eda-91ea-8bd3e75c173d": {
+        "id": "aaec5238-d18f-5eda-91ea-8bd3e75c173d",
+        "type": "latest",
+        "sizeX": 24,
+        "sizeY": 26,
+        "row": 0,
+        "col": 0,
+        "isSystemType": false,
+        "bundleAlias": "seg_guardian",
+        "typeAlias": "telemetry",
+        "typeFullFqn": "tenant.seg_guardian.telemetry",
+        "config": {
+          "showTitle": true,
+          "title": "Telemetry · Node A + Node B",
+          "backgroundColor": "#f4f7fb",
+          "color": "#1d2939",
+          "padding": "0px",
+          "settings": {
+            "fields": [
+              [
+                "load_class",
+                "Thiết bị đang sử dụng",
+                ""
+              ],
+              [
+                "mean_power_w",
+                "Công suất trung bình",
+                "W"
+              ],
+              [
+                "transition_count",
+                "Số lần chuyển trạng thái",
+                ""
+              ],
+              [
+                "high_power_limit_w",
+                "Ngưỡng công suất theo model",
+                "W"
+              ],
+              [
+                "alarm",
+                "Cảnh báo AI (1 bất thường / 0 bình thường)",
+                ""
+              ],
+              [
+                "ai_status",
+                "Trạng thái AI",
+                ""
+              ],
+              [
+                "presence",
+                "Hiện diện",
+                ""
+              ],
+              [
+                "lux",
+                "Cường độ ánh sáng",
+                "lux"
+              ],
+              [
+                "node_b_status",
+                "Kết nối Node B",
+                ""
+              ],
+              [
+                "fan_waste_state",
+                "Cảnh báo quạt lãng phí",
+                ""
+              ],
+              [
+                "abnormal_consumption_state",
+                "Tiêu thụ bất thường",
+                ""
+              ],
+              [
+                "fan_absence_seconds",
+                "Vắng người liên tục (chờ 30 s)",
+                "s"
+              ],
+              [
+                "power_w",
+                "Công suất đo",
+                "W"
+              ],
+              [
+                "voltage_v",
+                "Điện áp",
+                "V"
+              ],
+              [
+                "current_a",
+                "Dòng điện",
+                "A"
+              ],
+              [
+                "energy_kwh",
+                "Điện năng",
+                "kWh"
+              ],
+              [
+                "frequency_hz",
+                "Tần số",
+                "Hz"
+              ],
+              [
+                "power_factor",
+                "Hệ số công suất",
+                ""
+              ],
+              [
+                "score_w",
+                "Score model",
+                "W"
+              ],
+              [
+                "threshold_w",
+                "Ngưỡng score",
+                "W"
+              ],
+              [
+                "classification_valid",
+                "Nhận diện loại tải hợp lệ",
+                ""
+              ],
+              [
+                "classifier_model",
+                "Model nhận diện loại tải",
+                ""
+              ],
+              [
+                "decision_valid",
+                "Kết luận bất thường hợp lệ",
+                ""
+              ],
+              [
+                "model",
+                "Model phát hiện bất thường",
+                ""
+              ],
+              [
+                "source",
+                "Nguồn dữ liệu",
+                ""
+              ],
+              [
+                "buzzer_muted",
+                "Còi đang tắt tiếng",
+                ""
+              ],
+              [
+                "buzzer_active",
+                "Trạng thái phát còi",
+                ""
+              ],
+              [
+                "node_a_status",
+                "Kết nối Node A",
+                ""
+              ],
+              [
+                "node_b_radar_status",
+                "Radar Node B báo cáo",
+                ""
+              ],
+              [
+                "node_b_absence_ms",
+                "Node B xác nhận vắng liên tục",
+                "ms"
+              ],
+              [
+                "node_b_receive_age_ms",
+                "Tuổi bản tin Node B",
+                "ms"
+              ],
+              [
+                "node_b_sequence",
+                "Sequence Node B",
+                ""
+              ],
+              [
+                "node_b_boot_id",
+                "Phiên khởi động Node B",
+                ""
+              ],
+              [
+                "node_b_uptime_ms",
+                "Uptime Node B",
+                "ms"
+              ],
+              [
+                "gateway_rx_ts_ms",
+                "Thời gian Gateway nhận (Unix)",
+                "ms"
+              ],
+              [
+                "uptime_ms",
+                "Uptime Node A",
+                "ms"
+              ],
+              [
+                "sequence",
+                "Sequence Node A",
+                ""
+              ],
+              [
+                "channel_id",
+                "Kênh đo",
+                ""
+              ],
+              [
+                "valid",
+                "Mẫu đo hợp lệ",
+                ""
+              ],
+              [
+                "presence_valid",
+                "Hiện diện hợp lệ",
+                ""
+              ],
+              [
+                "lux_valid",
+                "Ánh sáng hợp lệ",
+                ""
+              ],
+              [
+                "raw_P",
+                "Công suất PZEM gốc",
+                "W"
+              ],
+              [
+                "input_P",
+                "Công suất đưa vào model",
+                "W"
+              ],
+              [
+                "model_scope",
+                "Phạm vi model",
+                ""
+              ],
+              [
+                "schema_version",
+                "Phiên bản schema",
+                ""
+              ]
+            ]
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "actions": {},
+          "enableFullscreen": true,
+          "dropShadow": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "Smart Energy Guardian",
+              "entityAliasId": "69a18821-e6ed-5104-9b45-7b435d21040e",
+              "dataKeys": [
+                {
+                  "name": "load_class",
+                  "type": "timeseries",
+                  "label": "Thiết bị đang sử dụng",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "mean_power_w",
+                  "type": "timeseries",
+                  "label": "Công suất trung bình",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "transition_count",
+                  "type": "timeseries",
+                  "label": "Số lần chuyển trạng thái",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "high_power_limit_w",
+                  "type": "timeseries",
+                  "label": "Ngưỡng công suất theo model",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "alarm",
+                  "type": "timeseries",
+                  "label": "Cảnh báo AI (1 bất thường / 0 bình thường)",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "ai_status",
+                  "type": "timeseries",
+                  "label": "Trạng thái AI",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "presence",
+                  "type": "timeseries",
+                  "label": "Hiện diện",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "lux",
+                  "type": "timeseries",
+                  "label": "Cường độ ánh sáng",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_status",
+                  "type": "timeseries",
+                  "label": "Kết nối Node B",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "fan_waste_state",
+                  "type": "timeseries",
+                  "label": "Cảnh báo quạt lãng phí",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "abnormal_consumption_state",
+                  "type": "timeseries",
+                  "label": "Tiêu thụ bất thường",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "fan_absence_seconds",
+                  "type": "timeseries",
+                  "label": "Vắng người liên tục (chờ 30 s)",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "power_w",
+                  "type": "timeseries",
+                  "label": "Công suất đo",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "voltage_v",
+                  "type": "timeseries",
+                  "label": "Điện áp",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "current_a",
+                  "type": "timeseries",
+                  "label": "Dòng điện",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "energy_kwh",
+                  "type": "timeseries",
+                  "label": "Điện năng",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "frequency_hz",
+                  "type": "timeseries",
+                  "label": "Tần số",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "power_factor",
+                  "type": "timeseries",
+                  "label": "Hệ số công suất",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "score_w",
+                  "type": "timeseries",
+                  "label": "Score model",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "threshold_w",
+                  "type": "timeseries",
+                  "label": "Ngưỡng score",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "classification_valid",
+                  "type": "timeseries",
+                  "label": "Nhận diện loại tải hợp lệ",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "classifier_model",
+                  "type": "timeseries",
+                  "label": "Model nhận diện loại tải",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "decision_valid",
+                  "type": "timeseries",
+                  "label": "Kết luận bất thường hợp lệ",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "model",
+                  "type": "timeseries",
+                  "label": "Model phát hiện bất thường",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "source",
+                  "type": "timeseries",
+                  "label": "Nguồn dữ liệu",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "buzzer_muted",
+                  "type": "timeseries",
+                  "label": "Còi đang tắt tiếng",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "buzzer_active",
+                  "type": "timeseries",
+                  "label": "Trạng thái phát còi",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_a_status",
+                  "type": "timeseries",
+                  "label": "Kết nối Node A",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_radar_status",
+                  "type": "timeseries",
+                  "label": "Radar Node B báo cáo",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_absence_ms",
+                  "type": "timeseries",
+                  "label": "Node B xác nhận vắng liên tục",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_receive_age_ms",
+                  "type": "timeseries",
+                  "label": "Tuổi bản tin Node B",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_sequence",
+                  "type": "timeseries",
+                  "label": "Sequence Node B",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_boot_id",
+                  "type": "timeseries",
+                  "label": "Phiên khởi động Node B",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "node_b_uptime_ms",
+                  "type": "timeseries",
+                  "label": "Uptime Node B",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "gateway_rx_ts_ms",
+                  "type": "timeseries",
+                  "label": "Thời gian Gateway nhận (Unix)",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "uptime_ms",
+                  "type": "timeseries",
+                  "label": "Uptime Node A",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "sequence",
+                  "type": "timeseries",
+                  "label": "Sequence Node A",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "channel_id",
+                  "type": "timeseries",
+                  "label": "Kênh đo",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "valid",
+                  "type": "timeseries",
+                  "label": "Mẫu đo hợp lệ",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "presence_valid",
+                  "type": "timeseries",
+                  "label": "Hiện diện hợp lệ",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "lux_valid",
+                  "type": "timeseries",
+                  "label": "Ánh sáng hợp lệ",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "raw_P",
+                  "type": "timeseries",
+                  "label": "Công suất PZEM gốc",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "input_P",
+                  "type": "timeseries",
+                  "label": "Công suất đưa vào model",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "model_scope",
+                  "type": "timeseries",
+                  "label": "Phạm vi model",
+                  "color": "#2457a7",
+                  "settings": {}
+                },
+                {
+                  "name": "schema_version",
+                  "type": "timeseries",
+                  "label": "Phiên bản schema",
+                  "color": "#2457a7",
+                  "settings": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "527b6eb4-eb3b-58bf-b4c8-8ba54e9d508d": {
+        "id": "527b6eb4-eb3b-58bf-b4c8-8ba54e9d508d",
+        "type": "rpc",
+        "sizeX": 24,
+        "sizeY": 5,
+        "row": 26,
+        "col": 0,
+        "isSystemType": false,
+        "bundleAlias": "seg_guardian",
+        "typeAlias": "mute_ack",
+        "typeFullFqn": "tenant.seg_guardian.mute_ack",
+        "config": {
+          "showTitle": true,
+          "title": "Mute Buzzer · ACK",
+          "backgroundColor": "#f4f7fb",
+          "color": "#1d2939",
+          "padding": "0px",
+          "settings": {},
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "actions": {},
+          "enableFullscreen": true,
+          "dropShadow": false,
+          "targetDeviceAliases": [
+            "69a18821-e6ed-5104-9b45-7b435d21040e"
+          ]
+        }
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Smart Energy Guardian",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "aaec5238-d18f-5eda-91ea-8bd3e75c173d": {
+                "sizeX": 24,
+                "sizeY": 26,
+                "row": 0,
+                "col": 0
+              },
+              "527b6eb4-eb3b-58bf-b4c8-8ba54e9d508d": {
+                "sizeX": 24,
+                "sizeY": 5,
+                "row": 26,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "columns": 24,
+              "margin": 12,
+              "backgroundColor": "#f4f7fb",
+              "autoFillHeight": false,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70,
+              "outerMargin": true
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "69a18821-e6ed-5104-9b45-7b435d21040e": {
+        "id": "69a18821-e6ed-5104-9b45-7b435d21040e",
+        "alias": "SEG Node A",
+        "filter": {
+          "type": "entityName",
+          "entityType": "DEVICE",
+          "entityNameFilter": "SMART_ENERGY_DEMO",
+          "resolveMultiple": false
+        }
+      }
+    },
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "timewindowMs": 60000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 200
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": true,
+      "showDashboardsSelect": false,
+      "showEntitiesSelect": false
+    }
+  }
+}

@@ -1,0 +1,56 @@
+[MQTT] Node A telemetry khong hop le: invalid valid
+test_exact_30_seconds_and_independent_abnormal_alarm (test_energy_alerts.EnergyAlertTests.test_exact_30_seconds_and_independent_abnormal_alarm) ... ok
+test_fast_replay_cannot_satisfy_wall_time (test_energy_alerts.EnergyAlertTests.test_fast_replay_cannot_satisfy_wall_time) ... ok
+test_fresh_usb_timestamp_is_preserved (test_energy_alerts.EnergyAlertTests.test_fresh_usb_timestamp_is_preserved) ... ok
+test_gap_restart_and_b_reboot_restart (test_energy_alerts.EnergyAlertTests.test_gap_restart_and_b_reboot_restart) ... ok
+test_invalid_inputs_reset_absence_without_false_absent (test_energy_alerts.EnergyAlertTests.test_invalid_inputs_reset_absence_without_false_absent) ... ok
+test_no_classifier_never_fabricates_fan (test_energy_alerts.EnergyAlertTests.test_no_classifier_never_fabricates_fan) ... ok
+test_old_mqtt_buffered_packet_is_not_restamped_as_fresh (test_energy_alerts.EnergyAlertTests.test_old_mqtt_buffered_packet_is_not_restamped_as_fresh) ... ok
+test_presence_edge_seen_only_by_b_restarts_proof (test_energy_alerts.EnergyAlertTests.test_presence_edge_seen_only_by_b_restarts_proof) ... ok
+test_stale_watchdog_and_duplicate_do_not_refresh (test_energy_alerts.EnergyAlertTests.test_stale_watchdog_and_duplicate_do_not_refresh) ... ok
+test_legacy_mock_still_forwarded (test_gateway_telemetry.GatewayTelemetryTests.test_legacy_mock_still_forwarded) ... ok
+test_local_dashboard_receives_same_derived_state (test_gateway_telemetry.GatewayTelemetryTests.test_local_dashboard_receives_same_derived_state) ... ok
+test_malformed_schema_is_not_forwarded (test_gateway_telemetry.GatewayTelemetryTests.test_malformed_schema_is_not_forwarded) ... ok
+test_real_packet_reaches_cloud_with_unknown_state (test_gateway_telemetry.GatewayTelemetryTests.test_real_packet_reaches_cloud_with_unknown_state) ... ok
+test_retained_telemetry_does_not_restart_absence_timer (test_gateway_telemetry.GatewayTelemetryTests.test_retained_telemetry_does_not_restart_absence_timer) ... ok
+test_schema2_replay_never_creates_production_alarm (test_gateway_telemetry.GatewayTelemetryTests.test_schema2_replay_never_creates_production_alarm) ... ok
+test_schema2_supplied_packet_reaches_cloud (test_gateway_telemetry.GatewayTelemetryTests.test_schema2_supplied_packet_reaches_cloud) ... ok
+test_adapter_cannot_use_fan_decision (test_node_a_telemetry.NodeATests.test_adapter_cannot_use_fan_decision) ... ok
+test_bad_pzem_sample (test_node_a_telemetry.NodeATests.test_bad_pzem_sample) ... ok
+test_debug_logs_do_not_create_telemetry (test_node_a_telemetry.NodeATests.test_debug_logs_do_not_create_telemetry) ... ok
+test_independent_sensor_validity (test_node_a_telemetry.NodeATests.test_independent_sensor_validity) ... ok
+test_new_fields_round_trip_and_missing_classifier_is_unknown (test_node_a_telemetry.NodeATests.test_new_fields_round_trip_and_missing_classifier_is_unknown) ... ok
+test_real_data_and_uptime (test_node_a_telemetry.NodeATests.test_real_data_and_uptime) ... ok
+test_reject_bad_new_fields (test_node_a_telemetry.NodeATests.test_reject_bad_new_fields) ... ok
+test_reject_malformed_and_nonfinite (test_node_a_telemetry.NodeATests.test_reject_malformed_and_nonfinite) ... ok
+test_stale_node_b_never_means_absent (test_node_a_telemetry.NodeATests.test_stale_node_b_never_means_absent) ... ok
+test_usb_loss_invalidates_old_values (test_node_a_telemetry.NodeATests.test_usb_loss_invalidates_old_values) ... ok
+test_warmup_is_unknown_even_if_alarm_zero (test_node_a_telemetry.NodeATests.test_warmup_is_unknown_even_if_alarm_zero) ... ok
+test_bad_ack_does_not_consume_request (test_rpc_bridge.RpcTests.test_bad_ack_does_not_consume_request) ... ok
+test_capacity (test_rpc_bridge.RpcTests.test_capacity) ... ok
+test_confirmation_and_duplicate (test_rpc_bridge.RpcTests.test_confirmation_and_duplicate) ... ok
+test_disconnect (test_rpc_bridge.RpcTests.test_disconnect) ... ok
+test_invalid_requests (test_rpc_bridge.RpcTests.test_invalid_requests) ... ok
+test_out_of_order_get_and_set (test_rpc_bridge.RpcTests.test_out_of_order_get_and_set) ... ok
+test_publish_failure (test_rpc_bridge.RpcTests.test_publish_failure) ... ok
+test_timeout_late_ack_and_cache_expiry (test_rpc_bridge.RpcTests.test_timeout_late_ack_and_cache_expiry) ... ok
+test_fan_30_seconds_then_high_power_does_not_fabricate_identity (test_schema2.Schema2Tests.test_fan_30_seconds_then_high_power_does_not_fabricate_identity) ... ok
+test_identity_metadata_can_explicitly_invalidate_classification (test_schema2.Schema2Tests.test_identity_metadata_can_explicitly_invalidate_classification) ... ok
+test_invalid_warmup_and_stale_erase_old_decisions (test_schema2.Schema2Tests.test_invalid_warmup_and_stale_erase_old_decisions) ... ok
+test_original_v2_without_absence_extension_cannot_activate_waste (test_schema2.Schema2Tests.test_original_v2_without_absence_extension_cannot_activate_waste) ... ok
+test_real_model_labels_are_preserved_but_only_identity_labels_are_classified (test_schema2.Schema2Tests.test_real_model_labels_are_preserved_but_only_identity_labels_are_classified) ... ok
+test_reject_malformed_v2_contract (test_schema2.Schema2Tests.test_reject_malformed_v2_contract) ... ok
+test_supplied_high_power_is_abnormal_but_presence_prevents_waste (test_schema2.Schema2Tests.test_supplied_high_power_is_abnormal_but_presence_prevents_waste) ... ok
+test_supplied_packet_is_accepted_without_score_or_classification_metadata (test_schema2.Schema2Tests.test_supplied_packet_is_accepted_without_score_or_classification_metadata) ... ok
+test_log_replay_cannot_claim_live_pzem_source (test_serial_publisher.SerialPublisherTests.test_log_replay_cannot_claim_live_pzem_source) ... ok
+test_partial_usb_records_are_assembled_and_shutdown_invalidates (test_serial_publisher.SerialPublisherTests.test_partial_usb_records_are_assembled_and_shutdown_invalidates) ... ok
+test_schema2_serial_preserves_new_model_outputs (test_serial_publisher.SerialPublisherTests.test_schema2_serial_preserves_new_model_outputs) ... ok
+test_cloud_to_usb_ack_returns_original_cloud_id (test_serial_rpc.SerialRPCTests.test_cloud_to_usb_ack_returns_original_cloud_id) ... ok
+test_expired_or_partial_write_never_reports_success (test_serial_rpc.SerialRPCTests.test_expired_or_partial_write_never_reports_success) ... ok
+test_only_device_ack_confirms_state (test_serial_rpc.SerialRPCTests.test_only_device_ack_confirms_state) ... ok
+test_retained_and_bad_acks_ignored (test_serial_rpc.SerialRPCTests.test_retained_and_bad_acks_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.069s
+
+OK

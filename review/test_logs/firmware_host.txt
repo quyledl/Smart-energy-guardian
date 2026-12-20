@@ -1,0 +1,3 @@
+Firmware host checks passed: real RPC parser/ACK, mute, invalid/stale buzzer, B presence/reboot/gap history.
+V2 detector smoke passed: labels, high power, 3 transitions, warmup and invalidation (synthetic cases).
+Legacy fan replay passed: 1200 rows, 1144 ready windows (no v2 label references in supplied CSV).

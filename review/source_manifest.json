@@ -1,0 +1,590 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 10646,
+      "sha256": "b32db77828a3483771922f89f254bff8d1d1a6816e9f6f465b7459f19a4598af"
+    },
+    {
+      "path": "coreiot/IMPLEMENTATION_REPORT.md",
+      "bytes": 6084,
+      "sha256": "520d8b00df12b27bf1133ce3caf1b047cde3dcb3ae7601197559740643cb9801"
+    },
+    {
+      "path": "coreiot/SCHEMA2_MIGRATION.md",
+      "bytes": 8028,
+      "sha256": "e3e63d57ddcc431b7f3902495252bbb8d917f11c9020d10dd34872864dc0a637"
+    },
+    {
+      "path": "coreiot/device_config.md",
+      "bytes": 613,
+      "sha256": "779c472e59d0cfe1f0d9fa6ac78ada3926c8e9a6f8d033ac96dd03f3613b59d3"
+    },
+    {
+      "path": "coreiot/mqtt_contract.md",
+      "bytes": 10754,
+      "sha256": "98e075a1cde9fdf2b20b39d654af0aba19133b54498ee693dfd6f2dcbaa39f5c"
+    },
+    {
+      "path": "coreiot/smart_energy_guardian_rule_chain.json",
+      "bytes": 9970,
+      "sha256": "46463837caa8a6a3583023871dcc6cbd2552a4af780a4192da218ab28b262665"
+    },
+    {
+      "path": "dashboard/mute_ack_widget.json",
+      "bytes": 3964,
+      "sha256": "10e49ed85a805e11b9046707e68b7555f6a7b37a596c14a9659b200bfea4897a"
+    },
+    {
+      "path": "dashboard/mute_control.js",
+      "bytes": 1915,
+      "sha256": "7a0da48e25cc006168248c4e79d7ec8c87f3d9944d33bf0533892fd552bd3d23"
+    },
+    {
+      "path": "dashboard/seg_widgets_bundle.json",
+      "bytes": 13908,
+      "sha256": "33d7b407a56ef72a205c04809fdb5cdc8db0c8481c9efb586ffe4facc37de19f"
+    },
+    {
+      "path": "dashboard/smart_energy_guardian_dashboard.json",
+      "bytes": 21117,
+      "sha256": "12c76d0ba7ca401ac1e80eeb4da81d7968892573b6e5d23fa6def18a0897b33d"
+    },
+    {
+      "path": "dashboard/telemetry_fields.json",
+      "bytes": 2330,
+      "sha256": "3c60836af0808ed916c6b23568036d9080a1c80a4e17878a526a83b374f50f57"
+    },
+    {
+      "path": "dashboard/telemetry_view.css",
+      "bytes": 968,
+      "sha256": "1a5a7d5a0558db55462093b44922b2367c68a8094b042ac7aabea27350d5c150"
+    },
+    {
+      "path": "dashboard/telemetry_view.js",
+      "bytes": 4099,
+      "sha256": "02accc281e4b18c312051dc31216335b50df938861d34ab5dce2192f51870f89"
+    },
+    {
+      "path": "dashboard/telemetry_widget.json",
+      "bytes": 9586,
+      "sha256": "3257d4003cdf39d7e4ce83d14159b01249fe6646c0b45d9f693a698dc2a92850"
+    },
+    {
+      "path": "iot/backend/app.py",
+      "bytes": 4348,
+      "sha256": "12716ca64f06a2ef2f0fa7d82c0d59b445ae99cddc9192f97e4eba27820dce1e"
+    },
+    {
+      "path": "iot/backend/static/index.html",
+      "bytes": 10701,
+      "sha256": "fc393a77d61c20a8adfa2369d3dc461262419195da88cd3ea69a8e8cc0dae3cc"
+    },
+    {
+      "path": "iot/backend/test_app.py",
+      "bytes": 2930,
+      "sha256": "68ec0dacf9d5dc7561544be3bf50d863db0e3c7b4d7f4309c3d1a5206849c35c"
+    },
+    {
+      "path": "iot/firmware/SOURCE_IMPORT.json",
+      "bytes": 10444,
+      "sha256": "9e0e787e248eda26f2e248569a0287a7e1f9364ef208f9cad0e2e1d63c3214bf"
+    },
+    {
+      "path": "iot/firmware/node_a/CMakeLists.txt",
+      "bytes": 119,
+      "sha256": "7fbeab52f94765a6fd01a48eba244e706082efc6e3e4537c3081a0c6f6fc76e9"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/adapter/adapter_no_load_01.csv",
+      "bytes": 37082,
+      "sha256": "a306827d9c3916bce68dabfc1f279a5c730be9d11f9368b611b5c50d3aeb1d01"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/adapter/charging_interruption_01.csv",
+      "bytes": 25512,
+      "sha256": "1efbc116683da4f56c3c36e1432d2f4a0db4f351a315963e7123fc7288bd6f27"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/adapter/phone_active_01.csv",
+      "bytes": 45026,
+      "sha256": "c3f54e3db21a6cb5d24836c65bc1da6212d6b9a90aa8077b2e57c745f19b03cf"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/adapter/phone_idle_01.csv",
+      "bytes": 43583,
+      "sha256": "0e79af18529dde199afdc81c6f1a1cb0d8001042096691e40a8bc1a2954973ad"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/adapter/powerbank_charge_01.csv",
+      "bytes": 45768,
+      "sha256": "49c828f73e8894c0f3ef22048252f1b92ec9738163322d0807fe85c99531bde8"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/fan_off_01.csv",
+      "bytes": 37364,
+      "sha256": "5cda4c3e063fdc1aae7cdf678e3fb929272b2e467caeefc70098392f734a3e3c"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/fan_speed1_01.csv",
+      "bytes": 40848,
+      "sha256": "800f747edbb5a905f041812051482f75b1967cf6dbaad93318150a3140bd84b1"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/fan_speed2_01.csv",
+      "bytes": 40915,
+      "sha256": "b75e7c4550e85631effd09dd1334fca1cc57cc5b6d0d327daf5705b5a5477273"
+    },
+    {
+      "path": "iot/firmware/node_a/datasets/fan_speed3_01.csv",
+      "bytes": 40736,
+      "sha256": "aa9880d1bbc65e6b949a3b51e7c1957c33d365b1b1326e8ef6bf86095d8e4118"
+    },
+    {
+      "path": "iot/firmware/node_a/dependencies.lock",
+      "bytes": 510,
+      "sha256": "0d6ed0b023e80d90f822f3257cda35355c6c54bf2fff8f5a5064361f863e1f63"
+    },
+    {
+      "path": "iot/firmware/node_a/main/CMakeLists.txt",
+      "bytes": 695,
+      "sha256": "d8cda04c9b2b8851c6e8488f676974193020a28049c140896d8590615b4e7ef6"
+    },
+    {
+      "path": "iot/firmware/node_a/main/buzzer_control.c",
+      "bytes": 4066,
+      "sha256": "8dabcdadeda0b371a83aaa5d7c43aff3a13f2c592f39776d087cb381f2b684ac"
+    },
+    {
+      "path": "iot/firmware/node_a/main/buzzer_control.h",
+      "bytes": 463,
+      "sha256": "1caaf378ca963a177993dd043fec32f08a33802faf7f74a4c7b772715f19b187"
+    },
+    {
+      "path": "iot/firmware/node_a/main/energy_history.c",
+      "bytes": 1823,
+      "sha256": "f8f3f9a9dc19a5ec4d1c3794bb305b40803d7c85d22b684b74bc70b3c255bcea"
+    },
+    {
+      "path": "iot/firmware/node_a/main/energy_history.h",
+      "bytes": 401,
+      "sha256": "916670195c29f97bb3d6d538c4ad42d1190c35db1b690df40e3883277bb69e1a"
+    },
+    {
+      "path": "iot/firmware/node_a/main/energy_types.h",
+      "bytes": 312,
+      "sha256": "aa3c29c3d8d1899d886772b7e22c37a51eb09ea71fbb07291a577314479f1de0"
+    },
+    {
+      "path": "iot/firmware/node_a/main/idf_component.yml",
+      "bytes": 42,
+      "sha256": "0692031534c46320c3f5e9df1565d8853b3ed63760d93ac7c3083ead5d3dd207"
+    },
+    {
+      "path": "iot/firmware/node_a/main/main.c",
+      "bytes": 19353,
+      "sha256": "09f2b6557649a5fb7662fcbdc0c75556845fc2371220519d60b34d052cb078b4"
+    },
+    {
+      "path": "iot/firmware/node_a/main/mock_sensor.c",
+      "bytes": 1042,
+      "sha256": "dbeddfb460c767be8c822add0b71c1fcad403e22ba66883afccf8a4602cc7aee"
+    },
+    {
+      "path": "iot/firmware/node_a/main/mock_sensor.h",
+      "bytes": 80,
+      "sha256": "e605c0d83c23b8909905f9839974d89997724de0a13f2f3a8577360b9c3e6deb"
+    },
+    {
+      "path": "iot/firmware/node_a/main/node_b_absence.h",
+      "bytes": 922,
+      "sha256": "e442b067b3afc7e35d27872dad69da40c2c0aad32c25c7723782dc5ca7f9393b"
+    },
+    {
+      "path": "iot/firmware/node_a/main/node_b_receiver.c",
+      "bytes": 7387,
+      "sha256": "468767c714442bd0baf6ac3082e64d98fdcb97cabe2df371f73c0dab5b7402ac"
+    },
+    {
+      "path": "iot/firmware/node_a/main/node_b_receiver.h",
+      "bytes": 709,
+      "sha256": "26ad17b1f83c2ccbc942d77de6d2fca28ac438b7046fc3a7220be8721449a1a6"
+    },
+    {
+      "path": "iot/firmware/node_a/main/pzem_sensor.c",
+      "bytes": 5216,
+      "sha256": "f5c0151ea2c494f9171575de1d5216fa1b11da653ce95913d94b0e11ad4a4dfe"
+    },
+    {
+      "path": "iot/firmware/node_a/main/pzem_sensor.h",
+      "bytes": 437,
+      "sha256": "535e4e1fecc0db62f43f1854e06e4aca08a83869dd991ebf017536fb018b1df4"
+    },
+    {
+      "path": "iot/firmware/node_a/main/rpc_handler.c",
+      "bytes": 6405,
+      "sha256": "f100724e345538291a8780bb511642a28bd2101326cc4663458ea3b3daaf4f32"
+    },
+    {
+      "path": "iot/firmware/node_a/main/rpc_handler.h",
+      "bytes": 108,
+      "sha256": "d12834266f4d169f4c34c61d94adfa024a4eae2045a3b2afabe7802914644e04"
+    },
+    {
+      "path": "iot/firmware/node_a/main/seg_b_protocol.h",
+      "bytes": 4992,
+      "sha256": "05a65ad1d4881fcc6b2caabc0ff55cd1217a9642031fa8e5aaa239e7d427cf66"
+    },
+    {
+      "path": "iot/firmware/node_a/main/telemetry_json.c",
+      "bytes": 4950,
+      "sha256": "d47a2fd2d00b5c4edefc516147cdcd5913fb14a8b6cda4b32c32d1a640a7ee98"
+    },
+    {
+      "path": "iot/firmware/node_a/main/telemetry_json.h",
+      "bytes": 178,
+      "sha256": "0b6e8df74eff515d0bc3c7ecdd79149a381f8e01d751f0c32126c9939217d305"
+    },
+    {
+      "path": "iot/firmware/node_a/main/test_buzzer_rpc.py",
+      "bytes": 1662,
+      "sha256": "0a4796b292aaf4c8d19a2a85c4560665a0da5724b4b8db15751a7105d6977307"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/README.md",
+      "bytes": 5352,
+      "sha256": "35dbd24c5d0395d3e4c908c78bde316ec806e193b629d4292b4ccaea4e0375e1"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/ai_bridge.cpp",
+      "bytes": 1894,
+      "sha256": "8cb5c5770722fcc009a834715d036c9aac57cbf27040e3005b08461f2c11631d"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/ai_bridge.h",
+      "bytes": 971,
+      "sha256": "3bc0e4a0ffcd2623ba6e424b80326fcfa8a72b6166d8fa96a8d6562a124e2a37"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/ai_state.c",
+      "bytes": 1558,
+      "sha256": "78267a4dbd6d88d412d085c3c72b60f6bfd1344405baf5b14852b8f3dd383136"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/ai_state.h",
+      "bytes": 1001,
+      "sha256": "9494ab6551dc90afd035d9fcf51d90be6ada406c8b3bab2024058dfac150b374"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/include/anomaly_detector.h",
+      "bytes": 1135,
+      "sha256": "9959a53f9c25fac06013ef7f53e61c295931ee508e06e6da5e7e5f9239e80c4b"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/model.json",
+      "bytes": 4544,
+      "sha256": "6a278b273bcb7b62710031b0e7722618e2a22f20833eb54bc561d343ee332e43"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/src/anomaly_detector.cpp",
+      "bytes": 3707,
+      "sha256": "983625b2de2fbea25a681aea8b1c11eb1679c3943f4d37ee134d4f06371e611c"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/src/model_data.h",
+      "bytes": 710,
+      "sha256": "ea1a9d194f0b3bd36c19b8ec953815d3316b0fc66549ea23f9a91360a9ceb15f"
+    },
+    {
+      "path": "iot/firmware/node_a/main/tinyml/tests/golden_replay.csv",
+      "bytes": 103945,
+      "sha256": "5abc3053dd0749261494225abd50b252ca4090cb1b4a1a3ac113c8b804fed117"
+    },
+    {
+      "path": "iot/firmware/node_a/sdkconfig",
+      "bytes": 92945,
+      "sha256": "57170b27dcd4f8ef2ce3b89616f9c9c052836b1710be6a6ef199d9af2cae7a82"
+    },
+    {
+      "path": "iot/firmware/node_b/CMakeLists.txt",
+      "bytes": 126,
+      "sha256": "6e52c2b4e45856c668d42d399b7371a8d6173ba9560bea847d3abef999bea597"
+    },
+    {
+      "path": "iot/firmware/node_b/README.md",
+      "bytes": 1408,
+      "sha256": "6cc93df2cbd3754d7c56294d74e8e474987da50314ec014a9a36dffdb6b212b7"
+    },
+    {
+      "path": "iot/firmware/node_b/main/CMakeLists.txt",
+      "bytes": 325,
+      "sha256": "516b7d8d71b5590c5d4ad0be0849e1b288377d87e530836e53c13f7365f2dc2b"
+    },
+    {
+      "path": "iot/firmware/node_b/main/ld2410_parser.c",
+      "bytes": 3241,
+      "sha256": "5d9c03c2db95e8f0d747ea0fd91128754df6b1072c659987d3b5c41d4b3816de"
+    },
+    {
+      "path": "iot/firmware/node_b/main/ld2410_parser.h",
+      "bytes": 910,
+      "sha256": "aa125a79cf32226bf8268d82846219f12785596e079af3ecb5116d459a9d58ff"
+    },
+    {
+      "path": "iot/firmware/node_b/main/main.c",
+      "bytes": 17764,
+      "sha256": "db0c1ab0199b8b2d8c6c9700b92f3f16ca26bc7165b66db206a2d7294ce4ad84"
+    },
+    {
+      "path": "iot/firmware/node_b/main/node_b_sample.h",
+      "bytes": 532,
+      "sha256": "491755190383d37b19772cb9507b27e2f067aba1223fcb5f717fd39895a002b0"
+    },
+    {
+      "path": "iot/firmware/node_b/main/node_b_sender.c",
+      "bytes": 5447,
+      "sha256": "98e3c4d17444800663f36b80ce1473e8e5acb51ea0f21b17d0aa9c7128fb288c"
+    },
+    {
+      "path": "iot/firmware/node_b/main/node_b_sender.h",
+      "bytes": 366,
+      "sha256": "5120095be720a3ba43257df73abefe3da54bd3b1ee6f6517048dd1ce6017cf53"
+    },
+    {
+      "path": "iot/firmware/node_b/main/seg_b_protocol.h",
+      "bytes": 4992,
+      "sha256": "05a65ad1d4881fcc6b2caabc0ff55cd1217a9642031fa8e5aaa239e7d427cf66"
+    },
+    {
+      "path": "iot/firmware/node_b/sdkconfig",
+      "bytes": 84520,
+      "sha256": "e2fa39981f8184a0ab6bb04cb1b9adf9031099736bafa528ab54071c82fa21d5"
+    },
+    {
+      "path": "iot/firmware/node_b/sdkconfig.defaults",
+      "bytes": 33,
+      "sha256": "1e5e316d844b5496800c7a2634eb7c3f531849d031fe6f992481d069e39ab829"
+    },
+    {
+      "path": "iot/gateway/README.md",
+      "bytes": 1288,
+      "sha256": "8ca7cd9f3f7ab36c284cf1555752d6a8872c4ab682e8ad1a8552eea2d0608f87"
+    },
+    {
+      "path": "iot/gateway/config.py",
+      "bytes": 617,
+      "sha256": "b72a7d1dd19e159ccf9fca4f7b82e06cebb852f6e5f6b312c49104fb99bbe4a1"
+    },
+    {
+      "path": "iot/gateway/energy_alerts.py",
+      "bytes": 4108,
+      "sha256": "8094ed32bc3b5a2d3a95ded18ba3a517d18343bc51e0d3790f9dcc18d72340b4"
+    },
+    {
+      "path": "iot/gateway/gateway.py",
+      "bytes": 6309,
+      "sha256": "ee9b0dd5624a4ab972e5c19c3eb83cf19a9b61007d0b53ff71d9d481302c3486"
+    },
+    {
+      "path": "iot/gateway/mock_publisher.py",
+      "bytes": 3000,
+      "sha256": "7f43e3e06e6661768840edfee55053565e809a443cdd94ced5f5da9434ff3fbc"
+    },
+    {
+      "path": "iot/gateway/node_a_telemetry.py",
+      "bytes": 8380,
+      "sha256": "baa35ff9d63f759f5f9580abade7d97449762d18a3ef142939644b3f29ce7b55"
+    },
+    {
+      "path": "iot/gateway/requirements.txt",
+      "bytes": 74,
+      "sha256": "56b8d5e9c7be58c132909b78c38f5c1c8507372f6f3de5f2faa5f8200d70bbcc"
+    },
+    {
+      "path": "iot/gateway/rpc_bridge.py",
+      "bytes": 3670,
+      "sha256": "f65c43f36f86e98245e76fccabccf00881c12da19428c6f740df769e9b8d16e3"
+    },
+    {
+      "path": "iot/gateway/serial_publisher.py",
+      "bytes": 4699,
+      "sha256": "3109fd382d23697d2603bba9835060f7cd1e38b7f96b84f16b8c8be6f6bea2fe"
+    },
+    {
+      "path": "iot/gateway/serial_rpc.py",
+      "bytes": 2848,
+      "sha256": "dab3146c7d883ae277f7e120a4d9777f3976de8bdb2beefeffa0a2f244262952"
+    },
+    {
+      "path": "iot/gateway/test_energy_alerts.py",
+      "bytes": 4521,
+      "sha256": "074cc38843758ab1a722f50a10f133209349bf38acb92de77522b4ab6e84440e"
+    },
+    {
+      "path": "iot/gateway/test_gateway_telemetry.py",
+      "bytes": 3584,
+      "sha256": "9c5e0a834c789a45c1bf4af48b2f1517252ca3645d2bbe8797a576ea164db9bd"
+    },
+    {
+      "path": "iot/gateway/test_node_a_telemetry.py",
+      "bytes": 4393,
+      "sha256": "5de662be202bd3a52dc95a91a22d6fb90377746d4df002ac66e958eae89b5aa8"
+    },
+    {
+      "path": "iot/gateway/test_rpc_bridge.py",
+      "bytes": 3660,
+      "sha256": "a7dc9855333cf8407a2b2dfbdbc42587fd22e8f1a0c8b7609627f44f62614e31"
+    },
+    {
+      "path": "iot/gateway/test_schema2.py",
+      "bytes": 4580,
+      "sha256": "f9dee32ade7179694d062b17b5cbd88f6b1d142469518a8aa94ebe3af74ffa2e"
+    },
+    {
+      "path": "iot/gateway/test_serial_publisher.py",
+      "bytes": 2670,
+      "sha256": "39623af8ca2d8f6ab2d1a8dbb1c270a6fa771038483da595ad999f58e867870e"
+    },
+    {
+      "path": "iot/gateway/test_serial_rpc.py",
+      "bytes": 2679,
+      "sha256": "a84a62b2bcf727abe9638007eb89d8e6cc4ccbf0b7183ef7541065deb60c61e4"
+    },
+    {
+      "path": "review/REVIEW_REPORT.md",
+      "bytes": 5344,
+      "sha256": "28850c194e44b4ffb6cc0679472391cdce746a97ef95dfb6eb5c33e9a1958d58"
+    },
+    {
+      "path": "review/secret_scan.json",
+      "bytes": 458499,
+      "sha256": "110814c63024904b02106d0ecc067ac0377f4eb173742226932d1570baf598fd"
+    },
+    {
+      "path": "review/test_logs/backend.txt",
+      "bytes": 681,
+      "sha256": "d80fb87a0b0b407fede1b00d9596795bbf8b1c559e016cd188de2a05a979b5cd"
+    },
+    {
+      "path": "review/test_logs/exports_javascript_sources.txt",
+      "bytes": 2461,
+      "sha256": "468a7b303f5099a244e18a48ccf6a4b51ffb0a871815b982c34d10af23c3f11e"
+    },
+    {
+      "path": "review/test_logs/firmware_host.txt",
+      "bytes": 314,
+      "sha256": "37747a060863733237e11c694b26fa8a91e3843fb83201f388b8e88ba5266adc"
+    },
+    {
+      "path": "review/test_logs/gateway.txt",
+      "bytes": 6662,
+      "sha256": "f0cb78d9beab2d2a91d0ab0f21f555f5dec968fb3f54a98216332327df45154a"
+    },
+    {
+      "path": "review/test_results.json",
+      "bytes": 1844,
+      "sha256": "e8311d131de97f72465cff03fd61fd79567eb454f496ae97c195bf1e4b18fa2b"
+    },
+    {
+      "path": "test/detector_smoke.cpp",
+      "bytes": 2317,
+      "sha256": "a0c1e888d96a24fba08bb4036eed21c71b6d7f5a2ccdd04c27a28ff757d65fcb"
+    },
+    {
+      "path": "test/firmware_host.c",
+      "bytes": 5487,
+      "sha256": "7a4baa615b75f488db3dfd3f181f903be8fbc8f6425798acdadca2fde35ee93a"
+    },
+    {
+      "path": "test/model_replay.cpp",
+      "bytes": 1794,
+      "sha256": "3e9e20dc9286140d5fd2089dbadea896339cbe552d4e29d6677aada1f6a68398"
+    },
+    {
+      "path": "test/node_a_sample.log",
+      "bytes": 1128,
+      "sha256": "678e735e7639ab55ef9a5565805d2a17bb536f8d3185fcb8ba4f9691960a1e6e"
+    },
+    {
+      "path": "test/node_a_schema2_sample.log",
+      "bytes": 710,
+      "sha256": "9ad3f634900d387b93f0d3c9d7f2a11360af8f942c98869900fab1b5e421c338"
+    },
+    {
+      "path": "test/requirements.txt",
+      "bytes": 105,
+      "sha256": "7047476af4ef856a39406a3cf318bbbb790a14d647187c654b852bfd743a2263"
+    },
+    {
+      "path": "test/support/driver/gpio.h",
+      "bytes": 212,
+      "sha256": "6d63026df3505c51c047e82c7b9fccba853d46387669c566687f51e73ce39bae"
+    },
+    {
+      "path": "test/support/driver/usb_serial_jtag.h",
+      "bytes": 381,
+      "sha256": "8c1670a11bc5515908fa47b8c070fc9495876c0e73d9f2090d4531f903c7e88e"
+    },
+    {
+      "path": "test/support/driver/usb_serial_jtag_vfs.h",
+      "bytes": 104,
+      "sha256": "4c56ce9653bc6cfafc528fc82942dc83d8b075b8832c2c5bf8156a97f064a974"
+    },
+    {
+      "path": "test/support/esp_err.h",
+      "bytes": 130,
+      "sha256": "cb33694b3a0bd000bc04b970e6ac7b09fa46834b31ec97835b6c5faf9edaaa56"
+    },
+    {
+      "path": "test/support/esp_timer.h",
+      "bytes": 67,
+      "sha256": "82a7c14acf5d1cdcbea1b23bab880c69562da88013adc34ff5f2ae2115fb08d1"
+    },
+    {
+      "path": "test/support/freertos/FreeRTOS.h",
+      "bytes": 161,
+      "sha256": "ea49ee27d829f0f9c73f2a47ed008835d1eaf0b7cd742b53dae0307a4bbe5886"
+    },
+    {
+      "path": "test/support/freertos/semphr.h",
+      "bytes": 231,
+      "sha256": "4347ccb248fda539262733d1e8331823866482a00fba3fefdc354a2b6881d49b"
+    },
+    {
+      "path": "test/support/freertos/task.h",
+      "bytes": 244,
+      "sha256": "1a6dd582af2abe63be93aaecb5e508f97f8a34a7baa5e7dafb43e4b3b2b84fdc"
+    },
+    {
+      "path": "test/test_exports.py",
+      "bytes": 3115,
+      "sha256": "5ffa4ba5d94decfd54e9cc8ee1ec2c078efc4b7bfe01d3c6ead26eb81b100daa"
+    },
+    {
+      "path": "test/test_firmware_sources.py",
+      "bytes": 1730,
+      "sha256": "5e2d46cbf3cf0a984873d41c4861207acb06744170ed3736708a2a4eeefb87bc"
+    },
+    {
+      "path": "test/test_javascript.py",
+      "bytes": 8644,
+      "sha256": "b7b2eae77ebed834d61e1863afb6e9959bc32cfbf565ac934438dc990a840748"
+    },
+    {
+      "path": "tools/check_firmware_host.py",
+      "bytes": 2153,
+      "sha256": "f41fb32ebd6f0c4e75d345f97e30603b8584ac66a0482887ff504613c7fb7929"
+    },
+    {
+      "path": "tools/export_coreiot.py",
+      "bytes": 11604,
+      "sha256": "0a4b7c29d3b0f3c941e436483aba4285a45a02473cebd2bb3304c2e61d2dfcb8"
+    },
+    {
+      "path": "tools/import_firmware_sources.py",
+      "bytes": 3731,
+      "sha256": "766cd68410ca48af93a8e3c13d88aafb51611ba95ebd4d432bff2790c58fb350"
+    }
+  ],
+  "hash_scope": "All payload entries except this manifest itself."
+}

@@ -1,0 +1,12 @@
+.seg-root {font-family:system-ui,sans-serif;color:#1d2939;padding:12px;height:100%;overflow:auto;box-sizing:border-box}
+.seg-root .seg-status {color:#526078;margin:4px 0 16px}
+.seg-root .seg-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.seg-root article {background:white;border:1px solid #d9e0e8;border-radius:10px;padding:16px;min-width:0}
+.seg-root .seg-label {color:#526078;font-size:14px;margin-bottom:10px}
+.seg-root strong {display:block;font-size:22px;overflow-wrap:anywhere}
+.seg-root small {display:block;color:#667085;margin-top:10px;overflow-wrap:anywhere}
+.seg-root .seg-active {color:#b42318}
+.seg-rpc {font-family:system-ui,sans-serif;padding:16px;color:#1d2939}
+.seg-rpc button {margin:6px;padding:12px 16px;border:1px solid #cad3e0;border-radius:8px;background:#eef4ff;color:#173b75;cursor:pointer}
+.seg-rpc button:disabled {opacity:.6;cursor:wait}
+.seg-rpc .seg-reply {margin-top:12px;overflow-wrap:anywhere}

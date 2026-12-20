@@ -1,0 +1,392 @@
+{
+  "ruleChain": {
+    "name": "SEG AI anomaly and fan waste",
+    "type": "CORE",
+    "firstRuleNodeId": null,
+    "root": false,
+    "debugMode": false,
+    "configuration": null,
+    "additionalInfo": {
+      "description": "Two independent alarm types. UNKNOWN does not clear."
+    }
+  },
+  "metadata": {
+    "version": 12,
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Telemetry only",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return msgType === 'POST_TELEMETRY_REQUEST';"
+        },
+        "additionalInfo": {
+          "layoutX": 100,
+          "layoutY": 100
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save telemetry",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1797750243624
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "defaultTTL": 0,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 360,
+          "layoutY": 100
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "ABNORMAL_CONSUMPTION active?",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1797753354008
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var age = Date.now() - Number(msg.gateway_rx_ts_ms); return age >= -1000 && age <= 6000 && msg.node_a_status === 'ONLINE' && msg.valid === true && msg.source === 'PZEM_REAL' && ((msg.schema_version === 1 && msg.model === 'fan-high-power-v1' && msg.model_scope === 'fan') || (msg.schema_version === 2 && msg.model === 'fan-adapter-v2' && msg.model_scope === 'fan_adapter')) && msg.decision_valid === true && msg.ai_status === 'ready' && msg.channel_id === 1 && msg.alarm === 1 && msg.abnormal_consumption_state === 'ACTIVE';"
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 600,
+          "layoutY": 250
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "ABNORMAL_CONSUMPTION clear?",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var age = Date.now() - Number(msg.gateway_rx_ts_ms); return age >= -1000 && age <= 6000 && msg.node_a_status === 'ONLINE' && msg.valid === true && msg.source === 'PZEM_REAL' && ((msg.schema_version === 1 && msg.model === 'fan-high-power-v1' && msg.model_scope === 'fan') || (msg.schema_version === 2 && msg.model === 'fan-adapter-v2' && msg.model_scope === 'fan_adapter')) && msg.decision_valid === true && msg.ai_status === 'ready' && msg.channel_id === 1 && msg.alarm === 0 && msg.abnormal_consumption_state === 'CLEAR';"
+        },
+        "additionalInfo": {
+          "layoutX": 600,
+          "layoutY": 380
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Create ABNORMAL_CONSUMPTION",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1797753354008
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmType": "ABNORMAL_CONSUMPTION",
+          "severity": "MAJOR",
+          "propagate": false,
+          "propagateToOwner": false,
+          "propagateToOwnerHierarchy": false,
+          "relationTypes": [],
+          "useMessageAlarmData": false,
+          "alarmDetailsBuildJs": "return {source:msg.source, model:msg.model, classifier_model:msg.classifier_model, load_class:msg.load_class, mean_power_w:msg.mean_power_w, high_power_limit_w:msg.high_power_limit_w, transition_count:msg.transition_count, alarm:msg.alarm, presence:msg.presence, node_b_status:msg.node_b_status, fan_absence_seconds:msg.fan_absence_seconds, gateway_rx_ts_ms:msg.gateway_rx_ts_ms};"
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 950,
+          "layoutY": 250
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Clear ABNORMAL_CONSUMPTION",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmType": "ABNORMAL_CONSUMPTION",
+          "alarmDetailsBuildJs": "return {source:msg.source, model:msg.model, classifier_model:msg.classifier_model, load_class:msg.load_class, mean_power_w:msg.mean_power_w, high_power_limit_w:msg.high_power_limit_w, transition_count:msg.transition_count, alarm:msg.alarm, presence:msg.presence, node_b_status:msg.node_b_status, fan_absence_seconds:msg.fan_absence_seconds, gateway_rx_ts_ms:msg.gateway_rx_ts_ms};"
+        },
+        "additionalInfo": {
+          "layoutX": 950,
+          "layoutY": 380
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "FAN_ENERGY_WASTE active?",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1797754491717
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var age = Date.now() - Number(msg.gateway_rx_ts_ms); return age >= -1000 && age <= 6000 && msg.node_a_status === 'ONLINE' && msg.valid === true && msg.source === 'PZEM_REAL' && ((msg.schema_version === 1 && msg.model === 'fan-high-power-v1' && msg.model_scope === 'fan') || (msg.schema_version === 2 && msg.model === 'fan-adapter-v2' && msg.model_scope === 'fan_adapter')) && msg.channel_id === 1 && msg.node_b_status === 'ONLINE' && msg.presence_valid === true && msg.classification_valid === true && msg.classifier_model && msg.classifier_model !== 'UNKNOWN' && (msg.schema_version === 1 || (msg.decision_valid === true && msg.ai_status === 'ready')) && (msg.load_class === 'fan' || msg.load_class === 'FAN') && msg.presence === false && typeof msg.node_b_absence_ms === 'number' && msg.node_b_absence_ms >= 30000 && Number(msg.fan_absence_seconds) >= 30 && msg.fan_waste_state === 'ACTIVE';"
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 600,
+          "layoutY": 550
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "FAN_ENERGY_WASTE clear?",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1797754491717
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var age = Date.now() - Number(msg.gateway_rx_ts_ms); return age >= -1000 && age <= 6000 && msg.node_a_status === 'ONLINE' && msg.valid === true && msg.source === 'PZEM_REAL' && ((msg.schema_version === 1 && msg.model === 'fan-high-power-v1' && msg.model_scope === 'fan') || (msg.schema_version === 2 && msg.model === 'fan-adapter-v2' && msg.model_scope === 'fan_adapter')) && msg.channel_id === 1 && msg.node_b_status === 'ONLINE' && msg.presence_valid === true && msg.fan_waste_state === 'CLEAR' && (msg.presence === true || (msg.classification_valid === true && (msg.load_class === 'adapter' || msg.load_class === 'no_load' || msg.load_class === 'ADAPTER' || msg.load_class === 'OFF' || msg.load_class === 'OTHER')));"
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 600,
+          "layoutY": 680
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Create FAN_ENERGY_WASTE",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1797754491717
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmType": "FAN_ENERGY_WASTE",
+          "severity": "WARNING",
+          "propagate": false,
+          "propagateToOwner": false,
+          "propagateToOwnerHierarchy": false,
+          "relationTypes": [],
+          "useMessageAlarmData": false,
+          "alarmDetailsBuildJs": "return {source:msg.source, model:msg.model, classifier_model:msg.classifier_model, load_class:msg.load_class, mean_power_w:msg.mean_power_w, high_power_limit_w:msg.high_power_limit_w, transition_count:msg.transition_count, alarm:msg.alarm, presence:msg.presence, node_b_status:msg.node_b_status, fan_absence_seconds:msg.fan_absence_seconds, gateway_rx_ts_ms:msg.gateway_rx_ts_ms};"
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 950,
+          "layoutY": 550
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Clear FAN_ENERGY_WASTE",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1797754491717
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmType": "FAN_ENERGY_WASTE",
+          "alarmDetailsBuildJs": "return {source:msg.source, model:msg.model, classifier_model:msg.classifier_model, load_class:msg.load_class, mean_power_w:msg.mean_power_w, high_power_limit_w:msg.high_power_limit_w, transition_count:msg.transition_count, alarm:msg.alarm, presence:msg.presence, node_b_status:msg.node_b_status, fan_absence_seconds:msg.fan_absence_seconds, gateway_rx_ts_ms:msg.gateway_rx_ts_ms};"
+        },
+        "additionalInfo": {
+          "description": null,
+          "layoutX": 950,
+          "layoutY": 680
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "T12_TRACE",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1797753729266
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return true;",
+          "tbelScript": "return msg.temperature > 20;"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 811,
+          "layoutY": 131
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Create ABNORMAL_CONSUMPTION V2",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1797754001448
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmDetailsBuildJs": "return {}; ",
+          "alarmDetailsBuildTbel": "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": false,
+          "alarmType": "ABNORMAL_CONSUMPTION",
+          "severity": "MAJOR",
+          "propagate": false,
+          "relationTypes": [],
+          "propagateToOwner": false,
+          "propagateToTenant": false,
+          "dynamicSeverity": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1101,
+          "layoutY": 128
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "T12_TRACE_FAN",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return true;",
+          "tbelScript": "return msg.temperature > 20;"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 820,
+          "layoutY": 461
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Create FAN_ENERGY_WASTE V2",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1797755247146
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "alarmDetailsBuildJs": "return {};",
+          "alarmDetailsBuildTbel": "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": false,
+          "alarmType": "FAN_ENERGY_WASTE",
+          "severity": "WARNING",
+          "propagate": false,
+          "relationTypes": [],
+          "propagateToOwner": false,
+          "propagateToTenant": false,
+          "dynamicSeverity": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1112,
+          "layoutY": 453
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "True"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 3,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 6,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 7,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 2,
+        "toIndex": 10,
+        "type": "True"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 5,
+        "type": "True"
+      },
+      {
+        "fromIndex": 6,
+        "toIndex": 12,
+        "type": "True"
+      },
+      {
+        "fromIndex": 7,
+        "toIndex": 9,
+        "type": "True"
+      },
+      {
+        "fromIndex": 10,
+        "toIndex": 11,
+        "type": "True"
+      },
+      {
+        "fromIndex": 12,
+        "toIndex": 13,
+        "type": "True"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}

@@ -1,0 +1,38 @@
+﻿===== SMART ENERGY GUARDIAN =====
+===== T02 - MODBUS RTU REAL CAPTURE =====
+Source: PZEM_REAL
+Date: 2026-12-20
+Interface: UART1, 9600 baud, 8N1
+Protocol: Modbus RTU over UART logic-level interface
+
+===== SEQUENCE 11 =====
+
+[PZEM TX] F8 04 00 00 00 0A 64 64
+[PZEM RX] 25 bytes: F8 04 14 08 FA 00 A2 00 00 01 5C 00 00 02 08 00 00 01 F4 00 5D 00 00 D2 BD
+
+DATA,22173,11,1,229.8,0.162,34.80,0.520000,50.0,0.93,1
+
+[PROCESS] ID: 11 | V: 229.8 V | I: 0.162 A | P: 34.80 W | E: 0.520000 kWh
+
+===== SEQUENCE 12 =====
+
+[PZEM TX] F8 04 00 00 00 0A 64 64
+[PZEM RX] 25 bytes: F8 04 14 08 FA 00 A2 00 00 01 5C 00 00 02 08 00 00 01 F4 00 5D 00 00 D2 BD
+
+DATA,24172,12,1,229.8,0.162,34.80,0.520000,50.0,0.93,1
+
+[PROCESS] ID: 12 | V: 229.8 V | I: 0.162 A | P: 34.80 W | E: 0.520000 kWh
+
+===== SEQUENCE 13 =====
+
+[PZEM TX] F8 04 00 00 00 0A 64 64
+[PZEM RX] 25 bytes: F8 04 14 08 FD 00 A3 00 00 01 5F 00 00 02 08 00 00 01 F5 00 5E 00 00 FE 5A
+
+Decoded values from actual SEG_JSON:
+Voltage: 230.1 V
+Current: 0.163 A
+Power: 35.1 W
+Energy: 0.520 kWh
+Frequency: 50.1 Hz
+Power factor: 0.94
+Valid: true
