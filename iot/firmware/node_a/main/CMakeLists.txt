@@ -11,6 +11,7 @@ idf_component_register(
         "telemetry_json.c"
         "rpc_handler.c"
         "buzzer_control.c"
+        "local_web.c"
 
     INCLUDE_DIRS
         "."
@@ -28,5 +29,6 @@ idf_component_register(
         esp_event
         esp_wifi
         esp_driver_usb_serial_jtag
+        esp_http_server
 )
 target_compile_options(${COMPONENT_LIB} PRIVATE -fno-fast-math)
